@@ -1,0 +1,148 @@
+/* Identidade visual Phia-Pi: fundo preto, cobre rosado, rosa e champagne. */
+:root {
+  --bg: #0d090a;
+  --white: #1a1214;
+  --ink: #f9efeb;
+  --muted: #cbb8b3;
+  --line: #4b3436;
+  --navy: #f1c2ad;
+  --accent: #f1c2ad;
+  --blue: #f2bda9;
+  --green: #e7a2b5;
+  --purple: #e3c0a1;
+  --radius: 20px;
+  --shadow: 0 8px 32px #0004;
+  color-scheme: dark;
+}
+body { background: radial-gradient(ellipse at 50% 10%, #211317 0, #0d090a 42%); }
+.topbar { background: #050405; border-bottom: 1px solid #382528; }
+.topbar-inner { height: 91px; gap: 22px; }
+.phia-brand { gap: 12px; }
+.phia-brand img { width: 144px; height: 78px; object-fit: contain; mix-blend-mode: normal; }
+.brand-subtitle { padding-left: 12px; border-left: 1px solid #4b3436; color: #f0bfae; font-size: .78rem; letter-spacing: .16em; font-weight: 700; }
+.brand-subtitle span { display: block; color: #c4aaa4; letter-spacing: .055em; font-size: .57rem; margin-top: 6px; }
+.top-nav a { color: #c7b5b1; }
+.top-nav a:hover, .top-nav a[aria-current=page] { color: #ffd4c3; background: #2b1a1d; }
+.search-toggle { border-color: #644344; color: #f0bfae; background: #161012; }
+.search-toggle:hover { background: #322024; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline-color: #f2c0aa; }
+.skip { background: #221519; color: var(--ink); }
+.main { padding-top: 30px; }
+.phia-hero { min-height: 425px; background: radial-gradient(ellipse at 81% 54%, #1b1214 0%, #0e0a0c 42%, #070506 76%); border: 1px solid #694647; border-radius: 24px; padding: 45px 43px; box-shadow: 0 15px 50px #0007,inset 0 1px #f2c2ad22; }
+.phia-hero .hero-copy { max-width: 58%; }
+.hero-kicker { color: #eeb5a2; font-size: .75rem; letter-spacing: .15em; }
+.hero h1 { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(2.6rem,5.4vw,4.5rem); font-weight: 500; line-height: 1.04; letter-spacing: -.065em; color: #fff3ee; }
+.hero h1 span { display: block; color: #f3bbab; background: linear-gradient(113deg,#fbd9c9 0%,#df9b88 50%,#f7c9b6 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; padding-bottom: 8px; }
+.hero p { color: #d4bfba; max-width: 490px; margin-top: 13px; }
+.mascot-wrap { position: absolute; top: 10px; bottom: 0; right: 26px; width: 39%; display: grid; place-items: end center; overflow: hidden; pointer-events: none; }
+.mascot { width: 100%; height: 100%; max-height: 425px; object-fit: contain; object-position: center bottom; mix-blend-mode: normal; filter: drop-shadow(0 0 12px #ce8c7512); }
+.search-form { color: #d2b5ac; background: #211519; border-color: #70494b; box-shadow: none; margin-top: 23px; }
+.search-form input { color: #fff2ed; }
+.search-form input::placeholder { color: #bca29e; }
+.search-form button { color: #260f14; background: linear-gradient(135deg,#f8d1bc,#d99d91); font-weight: 750; }
+.search-form button:hover { background: #f8d1bc; }
+.search-form:focus-within { border-color: #f4c1ad; box-shadow: 0 0 0 2px #f4c1ad29; }
+.search-standalone { margin: 0 0 30px; }
+.section-heading h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; font-size: 1.85rem; letter-spacing: -.03em; color: #ffebe3; }
+.section-heading p { color: #c8b4b0; }
+.year-1 { --year: #f1bda3; --soft: #39221f; }
+.year-2 { --year: #efa9be; --soft: #3c202c; }
+.year-3 { --year: #e7c4a1; --soft: #352820; }
+.year-card, .subject-card, .download-panel, .page-head, .not-found { border-color: #52373b; background: linear-gradient(150deg,#201619 0%,#160f12 90%); }
+.year-card:before { height: 3px; background: linear-gradient(90deg,var(--year),#9e655a); }
+.year-card:hover, .subject-card:hover { border-color: var(--year); box-shadow: 0 10px 25px #0006; background: linear-gradient(150deg,#2a1d21,#190f13); }
+.year-number { border: 1px solid color-mix(in srgb,var(--year) 40%,transparent); border-radius: 15px; font-family: Georgia, 'Times New Roman', serif; font-weight: 500; }
+.year-card h3 { font-size: 1.32rem; }
+.card-foot { border-top-color: #4b3436; }
+.circle-arrow { border-color: #634344; }
+.breadcrumbs { color: #c3ada7; }
+.crumb-sep { color: #8a635f; }
+.page-head { border-left-color: var(--year,var(--accent)); }
+.page-head h1 { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; }
+.topic { background: #1c1316; border-color: #4b3338; }
+.topic:hover { background: #2c1c21; border-color: var(--year,var(--accent)); }
+.topic-icon { border-color: var(--year,var(--accent)); background: var(--soft,#322025); }
+.empty { background: #1a1114; border-color: #6e4e50; color: #cbb7b3; }
+.pdf-badge { color: #f5c3ae; background: #49292a; border: 1px solid #6f4544; }
+.footer { background: #070506; border-top-color: #432c31; }
+.footer strong { color: #edbcaa; font-family: Georgia, 'Times New Roman', serif; font-size: 1.08rem; font-weight: 500; }
+.footer a, .back-link, .pdf-actions { color: #f3bcab; }
+@media(max-width:850px) {
+  .topbar-inner { height: auto; padding: 9px 0 12px; gap: 6px 15px; }
+  .phia-brand img { width: 128px; height: 70px; }
+  .phia-hero { min-height: 380px; padding: 31px 25px; }
+  .phia-hero .hero-copy { max-width: 65%; }
+  .hero h1 { font-size: clamp(2.7rem,6.7vw,4rem); }
+  .mascot-wrap { right: 6px; width: 34%; }
+  .mascot { max-height: 338px; }
+}
+@media(max-width:560px) {
+  .topbar-inner { padding: 5px 0 9px; }
+  .phia-brand img { width: 114px; height: 64px; }
+  .brand-subtitle { font-size: .65rem; padding-left: 9px; }
+  .brand-subtitle span { font-size: .52rem; }
+  .top-nav { gap: 2px; }
+  .top-nav a { padding: 10px 9px; }
+  .main { padding-top: 16px; }
+  .phia-hero { display: flex; flex-direction: column; align-items: stretch; padding: 25px 20px 0; border-radius: 18px; min-height: 0; background: radial-gradient(ellipse at 70% 78%,#1b1215 0%,#090607 60%); }
+  .phia-hero .hero-copy { max-width: 100%; }
+  .hero h1 { font-size: clamp(2.65rem,10.2vw,3.5rem); }
+  .hero p { margin-top: 8px; font-size: .95rem; }
+  .mascot-wrap { position: relative; width: 100%; right: auto; top: auto; bottom: auto; height: 246px; margin-top: 10px; }
+  .mascot { height: 100%; width: auto; max-width: 95%; }
+  .search-form { min-height: 52px; margin-top: 18px; }
+  .search-standalone { margin: 0 0 22px; }
+  .section-heading h2 { font-size: 1.6rem; }
+  .year-card { min-height: 0; }
+}
+
+
+/* Paleta da mascote Phia-Pi: vermelho vivo, dourado e creme. */
+:root{--bg:#100809;--white:#211213;--ink:#fff5e5;--muted:#d1bbae;--line:#54332f;--navy:#f2c46f;--accent:#f2c46f;}
+body{background:radial-gradient(ellipse at 50% 7%,#2a1513 0,#100809 45%)}
+.topbar{background:#0b0607;border-bottom-color:#58372b}
+.topbar-inner{gap:12px;height:auto;min-height:85px;padding:10px 0}
+.phia-brand{gap:10px;flex:none}
+.phia-brand img{width:58px;height:58px;object-fit:cover;object-position:center 20%;border-radius:50%;border:2px solid #e9b659;background:#fff9ef}
+.phia-brand strong{font:600 1.58rem Georgia,serif;color:#f6cc80}
+.phia-brand small{color:#dec5a5;margin-top:4px;letter-spacing:.13em}
+.top-nav{gap:1px}
+.top-nav a{font-size:.82rem;padding:10px 10px}
+.top-nav a:hover,.top-nav a[aria-current=page]{color:#ffdd9c;background:#421d1c}
+.search-toggle{flex:none;color:#f6cc80;background:#251314;border-color:#75503c}
+.phia-hero{min-height:410px;border-color:#815739;background:radial-gradient(ellipse at 82% 52%,#6c271e 0%,#26100f 42%,#100808 77%);padding:40px 43px}
+.hero-copy{z-index:1}
+.hero-kicker{color:#f8cd88}
+.hero h1{font-size:clamp(2.45rem,4.6vw,3.72rem);color:#fff7e8;font-weight:500;}
+.hero h1 .hero-wordmark{display:inline;background:linear-gradient(110deg,#ffebae,#f4b951,#e49b35);background-clip:text;-webkit-text-fill-color:transparent;font-weight:650;padding:0;white-space:nowrap}
+.hero p{color:#ead3bd}
+.mascot-wrap{top:0;bottom:0;right:25px;width:39%;display:grid;place-items:center;padding:18px;overflow:visible}
+.mascot{width:min(100%,345px);height:auto;aspect-ratio:1;max-height:none;object-fit:cover;object-position:center 22%;border-radius:50%;border:4px solid #efc06b;box-shadow:0 0 0 5px #8b3829,0 0 35px #ef9b4450;background:#fff5e3;filter:none}
+.search-form{background:#291616;border-color:#8e573b;color:#efc06b}
+.search-form input{color:#fff5e5}
+.search-form button{background:linear-gradient(135deg,#ffde8f,#d99b43);color:#30150c}
+.search-form button:hover{background:#ffdf95}
+.search-form:focus-within{border-color:#ffda88;box-shadow:0 0 0 2px #ffda8833}
+.section-heading h2{color:#fff1d7}
+.section-heading p{color:#cfb7a7}
+.fundamental-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.year-card{padding:21px;min-height:214px}
+.year-card:before{background:linear-gradient(90deg,var(--year),#ad372d)}
+.year-card,.subject-card,.download-panel,.page-head,.not-found{background:linear-gradient(145deg,#231516,#170c0d);border-color:#613a31}
+.year-card:hover,.subject-card:hover{background:linear-gradient(145deg,#381b1c,#1b1010)}
+.year-card h3{font-size:1.45rem}
+.year-number{margin-bottom:12px}
+.year-6{--year:#efc779;--soft:#49321d}.year-7{--year:#ffad74;--soft:#49251d}.year-8{--year:#f4a4a0;--soft:#462024}.year-9{--year:#ffda97;--soft:#4b3022}
+.year-1{--year:#f7c565;--soft:#452d1d}.year-2{--year:#ff947c;--soft:#45221d}.year-3{--year:#eed0a1;--soft:#433020}
+.card-foot{border-color:#62392c;font-size:.79rem}
+.circle-arrow{flex:none;border-color:#80503a}
+.topic{background:#211313;border-color:#5b372c}
+.topic:hover{background:#331818}
+.empty{background:#1b1010;border-color:#81553c;color:#d7bdac}
+.pdf-badge{color:#ffd37e;background:#4b251c;border-color:#875339}
+.footer{background:#0a0606;border-color:#54352a}
+.footer strong,.footer a,.back-link,.pdf-actions{color:#f4c778}
+button:focus-visible,a:focus-visible,input:focus-visible{outline-color:#ffd78b}
+@media(max-width:1000px){.topbar-inner{flex-wrap:wrap}.top-nav{order:3;width:100%;overflow-x:auto}.top-nav a{flex:1;min-width:max-content;text-align:center}.fundamental-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){.phia-hero{padding:30px 25px;min-height:360px}.phia-hero .hero-copy{max-width:61%}.mascot-wrap{right:12px;width:37%;padding:7px}.mascot{max-width:100%}.hero h1{font-size:clamp(2.2rem,5.4vw,3.3rem)}}
+@media(max-width:560px){.phia-brand img{width:49px;height:49px}.phia-brand strong{font-size:1.35rem}.top-nav a{padding:10px 8px;font-size:.78rem}.phia-hero{padding:25px 19px;gap:20px;min-height:0;align-items:center;background:radial-gradient(ellipse at 50% 88%,#5a241b,#160c0d 60%)}.phia-hero .hero-copy{max-width:100%}.hero h1{font-size:clamp(2.15rem,9vw,3rem)}.mascot-wrap{width:100%;height:auto;position:relative;top:auto;right:auto;bottom:auto;padding:8px;margin-top:0}.mascot{width:min(80%,250px);height:auto;max-width:100%;aspect-ratio:1}.fundamental-grid{grid-template-columns:1fr}}
