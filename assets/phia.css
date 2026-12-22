@@ -146,3 +146,16 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline-color:#ffd78b}
 @media(max-width:1000px){.topbar-inner{flex-wrap:wrap}.top-nav{order:3;width:100%;overflow-x:auto}.top-nav a{flex:1;min-width:max-content;text-align:center}.fundamental-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:850px){.phia-hero{padding:30px 25px;min-height:360px}.phia-hero .hero-copy{max-width:61%}.mascot-wrap{right:12px;width:37%;padding:7px}.mascot{max-width:100%}.hero h1{font-size:clamp(2.2rem,5.4vw,3.3rem)}}
 @media(max-width:560px){.phia-brand img{width:49px;height:49px}.phia-brand strong{font-size:1.35rem}.top-nav a{padding:10px 8px;font-size:.78rem}.phia-hero{padding:25px 19px;gap:20px;min-height:0;align-items:center;background:radial-gradient(ellipse at 50% 88%,#5a241b,#160c0d 60%)}.phia-hero .hero-copy{max-width:100%}.hero h1{font-size:clamp(2.15rem,9vw,3rem)}.mascot-wrap{width:100%;height:auto;position:relative;top:auto;right:auto;bottom:auto;padding:8px;margin-top:0}.mascot{width:min(80%,250px);height:auto;max-width:100%;aspect-ratio:1}.fundamental-grid{grid-template-columns:1fr}}
+
+/* Logo original Phia Pi, com contraste adaptado ao tema escuro sem alterar o arquivo fornecido. */
+.logo-mark{position:relative;display:inline-block;overflow:hidden;vertical-align:middle;mix-blend-mode:screen;}
+.logo-mark img,.phia-brand .logo-mark img{position:absolute;left:50%;top:50%;width:140%;height:auto;max-width:none;max-height:none;transform:translate(-50%,-55%);object-fit:contain;border:0;border-radius:0;background:none;filter:invert(1) hue-rotate(180deg) saturate(1.45) brightness(1.35);}
+.phia-brand .brand-name{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;}
+.phia-brand .header-logo{width:124px;aspect-ratio:3.25;}
+.phia-brand .brand-name small{margin:0;font-size:.60rem;letter-spacing:.18em;}
+.phia-hero .hero-logo{width:4.1em;max-width:100%;aspect-ratio:3.25;vertical-align:-.29em;margin-left:.02em;}
+.phia-hero .hero-copy{max-width:60%;}
+.phia-hero .hero-copy h1{max-width:650px;}
+@media(max-width:1000px){.phia-hero .hero-logo{width:3.9em;}}
+@media(max-width:850px){.phia-hero .hero-copy{max-width:61%;}.phia-brand .header-logo{width:112px;}}
+@media(max-width:560px){.phia-hero .hero-copy{max-width:100%;}.phia-hero .hero-logo{width:4.25em;}.phia-brand .header-logo{width:106px;}.phia-brand .brand-name small{font-size:.55rem;}}
