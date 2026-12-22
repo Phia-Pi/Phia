@@ -6,7 +6,7 @@
   const formatCount = (n,one,many) => `${n} ${n === 1 ? one : many}`;
   const url = (...ids) => '#/' + ids.map(encodeURIComponent).join('/');
   const typeFiles = (ano,mat,top,tipo) => ARQUIVOS[`${ano}/${mat}/${top}/${tipo}`] || [];
-  const tipos = ['conteudo','exercicios','testes','avaliacoes'];
+  const tipos = ['conteudo','planos-de-aula','exercicios','testes','avaliacoes'];
   const topicCount = (ano, mat, top) => tipos.reduce((n,tipo)=>n+typeFiles(ano.id,mat.id,top[0],tipo).length,0);
   const matterCount = (ano, mat) => mat.conteudos.reduce((n,t)=>n+topicCount(ano,mat,t),0);
   const yearCount = ano => ano.materias.reduce((n,m)=>n+matterCount(ano,m),0);
@@ -16,7 +16,7 @@
   const section = (title,desc='') => `<div class="section-heading"><div><h2>${esc(title)}</h2>${desc?`<p>${esc(desc)}</p>`:''}</div></div>`;
   const head = (ano,title,desc,yearBadge=false) => `<div class="page-head ${yearClass(ano)}">${yearBadge?`<span class="year-number" aria-hidden="true">${esc(ano.numero)}</span>`:''}<div><h1>${esc(title)}</h1><p>${esc(desc)}</p></div></div>`;
   const gradeCard = ano => `<a class="year-card ${yearClass(ano)}" href="${url(ano.id)}"><span class="year-number">${esc(ano.numero)}</span><h3>${esc(ano.titulo)}</h3><p>${esc(ano.descricao)}</p><div class="card-foot"><span>${formatCount(ano.materias.length,'área','áreas')} · ${formatCount(yearCount(ano),'PDF','PDFs')}</span><span class="circle-arrow" aria-hidden="true">→</span></div></a>`;
-  const home = () => `<section class="hero phia-hero"><div class="hero-copy"><div class="hero-kicker">Matemática • Ensino Fundamental e Médio</div><h1>Desvende o universo da Matemática com a <span class="logo-mark hero-logo"><img src="assets/phia-logo.webp" alt="Phia Pi" width="1728" height="576"></span></h1><p>Compreenda os conceitos, desenvolva o raciocínio lógico e aprimore sua capacidade de resolver problemas. Explore materiais didáticos, listas de exercícios, testes e avaliações.</p>${searchForm()}</div><div class="mascot-wrap"><img class="mascot" src="assets/phia-mascote.webp" alt="Phia Pi, corujinha ruiva com símbolos matemáticos e um livro de Matemática" width="1086" height="1448" fetchpriority="high"></div></section>
+  const home = () => `<section class="hero phia-hero"><div class="hero-copy"><div class="hero-kicker">Matemática • Ensino Fundamental e Médio</div><h1>Aprenda e explore a Matemática com a <span class="logo-mark hero-logo"><img src="assets/phia-logo.webp" alt="Phia-Pi" width="1728" height="576"></span></h1><p>Aprofunde seus conhecimentos, compreenda os conceitos e desenvolva seu raciocínio matemático. Explore conteúdos teóricos, planos de aula, listas de exercícios, testes e avaliações que contribuem para uma aprendizagem sólida e significativa.</p>${searchForm()}</div><div class="mascot-wrap"><img class="mascot" src="assets/phia-mascote.webp" alt="Phia-Pi, corujinha ruiva com símbolos matemáticos e um livro de Matemática" width="1086" height="1448" fetchpriority="high"></div></section>
     ${section('Ensino Fundamental','Anos finais')}
 <div class="year-grid fundamental-grid">${CATALOGO.filter(ano=>ano.etapa==='Ensino Fundamental').map(gradeCard).join('')}</div>
     ${section('Ensino Médio')}
@@ -27,7 +27,7 @@
   function panel(title,desc,files){
     return `<section class="download-panel"><h2>${esc(title)}</h2><p class="panel-desc">${esc(desc)}</p>${files.length?files.map(file=>`<div class="pdf-item"><span class="pdf-badge">PDF</span><div class="pdf-details"><strong>${esc(file.titulo)}</strong><div class="pdf-actions"><a href="${esc(file.url)}" target="_blank" rel="noopener">Abrir PDF ↗</a><a href="${esc(file.url)}" download>Baixar ↓</a></div></div></div>`).join(''):'<p class="empty">Nenhum PDF disponível neste momento.</p>'}</section>`;
   }
-  const topic = (ano,mat,top) => `${crumb([[ano.titulo,url(ano.id)],[mat.titulo,url(ano.id,mat.id)],[top[1],url(ano.id,mat.id,top[0])]])}${head(ano,top[1],`${ano.titulo} · ${mat.titulo}`)}<div class="downloads">${panel('Materiais didáticos','Apostilas, resumos e materiais de estudo.',typeFiles(ano.id,mat.id,top[0],'conteudo'))}${panel('Listas de exercícios','Atividades para praticar e revisar.',typeFiles(ano.id,mat.id,top[0],'exercicios'))}${panel('Testes','Questões para verificar sua compreensão.',typeFiles(ano.id,mat.id,top[0],'testes'))}${panel('Avaliações','Instrumentos para avaliar a aprendizagem.',typeFiles(ano.id,mat.id,top[0],'avaliacoes'))}</div><a class="back-link" href="${url(ano.id,mat.id)}">← Voltar para ${esc(mat.titulo)}</a>`;
+  const topic = (ano,mat,top) => `${crumb([[ano.titulo,url(ano.id)],[mat.titulo,url(ano.id,mat.id)],[top[1],url(ano.id,mat.id,top[0])]])}${head(ano,top[1],`${ano.titulo} · ${mat.titulo}`)}<div class="downloads">${panel('Conteúdos teóricos','Apostilas, resumos e materiais de estudo.',typeFiles(ano.id,mat.id,top[0],'conteudo'))}${panel('Planos de aula','Propostas e roteiros para o ensino da Matemática.',typeFiles(ano.id,mat.id,top[0],'planos-de-aula'))}${panel('Listas de exercícios','Atividades para praticar e revisar.',typeFiles(ano.id,mat.id,top[0],'exercicios'))}${panel('Testes','Questões para verificar sua compreensão.',typeFiles(ano.id,mat.id,top[0],'testes'))}${panel('Avaliações','Instrumentos para avaliar a aprendizagem.',typeFiles(ano.id,mat.id,top[0],'avaliacoes'))}</div><a class="back-link" href="${url(ano.id,mat.id)}">← Voltar para ${esc(mat.titulo)}</a>`;
   function search(q){
     const words=normalize(q).trim().split(/\s+/).filter(Boolean);
     const matches=[];
@@ -56,7 +56,7 @@
     else if(top&&parts.length===3){content=topic(ano,mat,top);title=top[1];}
     else{content=notFound();title='Página não encontrada';nav='';}
     page.innerHTML=content;
-    document.title=`${title} | Phia Pi`;
+    document.title=`${title} | Phia-Pi`;
     document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
     page.querySelectorAll('form[role="search"]').forEach(f=>f.addEventListener('submit',event=>{event.preventDefault();const value=new FormData(f).get('busca').trim();if(value)location.hash=`#/busca?q=${encodeURIComponent(value)}`;}));
     window.scrollTo(0,0);

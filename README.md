@@ -1,6 +1,6 @@
 # Phia Pi Matemática
 
-Portal educacional para o 6º ao 9º ano do Ensino Fundamental e a 1ª à 3ª série do Ensino Médio, com materiais didáticos, listas de exercícios, testes e avaliações em PDF.
+Portal educacional para o 6º ao 9º ano do Ensino Fundamental e a 1ª à 3ª série do Ensino Médio, com conteúdos teóricos, planos de aula, listas de exercícios, testes e avaliações em PDF.
 
 ## Organização
 
@@ -9,7 +9,7 @@ As áreas e os conteúdos em `catalogo.js` constituem uma proposta inicial edit�
 ## Adicionar PDFs
 
 1. Acesse `materiais/<ano-ou-serie>/<area>/<conteudo>/`.
-2. Envie apostilas ou resumos à pasta `conteudo`, listas à pasta `exercicios`, testes à pasta `testes` e avaliações à pasta `avaliacoes`.
+2. Envie apostilas ou resumos à pasta `conteudo`, planos de aula à pasta `planos-de-aula`, listas à pasta `exercicios`, testes à pasta `testes` e avaliações à pasta `avaliacoes`.
 3. Faça commit na branch `main`. O índice dos PDFs será atualizado automaticamente na publicação por GitHub Actions.
 
 Exemplo: `materiais/6-ano/numeros/fracoes/conteudo/Resumo - Frações.pdf`.

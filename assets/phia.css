@@ -165,3 +165,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline-color:#ffd78b}
 .phia-hero .hero-logo{width:3.55em;}
 @media(max-width:850px){.phia-hero .hero-logo{width:3.8em;}}
 @media(max-width:560px){.phia-hero .hero-logo{width:4.25em;}}
+
+/* A marca é apresentada pela logomarca também no rodapé. */
+.footer .footer-logo{display:block;width:126px;aspect-ratio:3.25;margin:0 0 4px;}
+.footer .footer-logo img{display:block;margin:0;}
+.phia-hero .hero-copy p{max-width:570px;}

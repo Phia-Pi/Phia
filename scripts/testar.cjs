@@ -1,18 +1,18 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.join(__dirname,'..'),cat=fs.readFileSync(path.join(root,'catalogo.js'),'utf8'),app=fs.readFileSync(path.join(root,'assets','app.js'),'utf8');
 const catalog=vm.runInNewContext(cat+'\nCATALOGO;');
-const pdf='const ARQUIVOS={"6-ano/numeros/fracoes/conteudo":[{"titulo":"Resumo de teste","url":"materiais/teste.pdf"}],"6-ano/numeros/fracoes/testes":[{"titulo":"Teste exemplo","url":"materiais/testes/teste.pdf"}],"6-ano/numeros/fracoes/avaliacoes":[{"titulo":"Avaliação exemplo","url":"materiais/avaliacoes/avaliacao.pdf"}]};';
+const pdf='const ARQUIVOS={"6-ano/numeros/fracoes/conteudo":[{"titulo":"Resumo de teste","url":"materiais/teste.pdf"}],"6-ano/numeros/fracoes/planos-de-aula":[{"titulo":"Plano de aula exemplo","url":"materiais/planos-de-aula/exemplo.pdf"}],"6-ano/numeros/fracoes/testes":[{"titulo":"Teste exemplo","url":"materiais/testes/teste.pdf"}],"6-ano/numeros/fracoes/avaliacoes":[{"titulo":"Avaliação exemplo","url":"materiais/avaliacoes/avaliacao.pdf"}]};';
 function render(hash){const page={innerHTML:'',querySelectorAll:()=>[]};const document={title:'',getElementById:id=>id==='page'?page:{addEventListener(){}},querySelectorAll:()=>[]};vm.runInNewContext(cat+'\n'+pdf+'\n'+app,{document,location:{hash},window:{scrollTo(){},addEventListener(){}},URLSearchParams,encodeURIComponent,decodeURIComponent});return page.innerHTML}
 assert.equal(catalog.length,7);
 const home=render('#/');
-assert.match(home,/Ensino Fundamental/);assert.match(home,/Ensino Médio/);
+assert.match(home,/Aprenda e explore a Matemática com a/);assert.match(home,/Aprofunde seus conhecimentos, compreenda os conceitos e desenvolva seu raciocínio matemático/);assert.match(home,/Ensino Fundamental/);assert.match(home,/Ensino Médio/);
 let total=0;
 for(const a of catalog){
  assert.ok(home.includes(a.titulo));
  assert.ok(render('#/'+a.id).includes(a.titulo+' do '+a.etapa));
  assert.ok(render('#/busca?q='+encodeURIComponent(a.titulo)).includes(a.materias[0].conteudos[0][1]));
- for(const m of a.materias){ assert.ok(render('#/'+a.id+'/'+m.id).includes(m.titulo));for(const t of m.conteudos){const html=render('#/'+a.id+'/'+m.id+'/'+t[0]); assert.ok(html.includes(t[1])&&html.includes('Materiais didáticos')&&html.includes('Listas de exercícios')&&html.includes('Testes')&&html.includes('Avaliações')); for(const tipo of ['conteudo','exercicios','testes','avaliacoes'])assert.ok(fs.existsSync(path.join(root,'materiais',a.id,m.id,t[0],tipo)));total++;}}
+ for(const m of a.materias){ assert.ok(render('#/'+a.id+'/'+m.id).includes(m.titulo));for(const t of m.conteudos){const html=render('#/'+a.id+'/'+m.id+'/'+t[0]); assert.ok(html.includes(t[1])&&html.includes('Conteúdos teóricos')&&html.includes('Planos de aula')&&html.includes('Listas de exercícios')&&html.includes('Testes')&&html.includes('Avaliações')); for(const tipo of ['conteudo','planos-de-aula','exercicios','testes','avaliacoes'])assert.ok(fs.existsSync(path.join(root,'materiais',a.id,m.id,t[0],tipo)));total++;}}
 }
 assert.match(render('#/6-ano/numeros/fracoes'),/Resumo de teste/);assert.match(render('#/6-ano/numeros/fracoes'),/Baixar/);
-assert.match(render('#/busca?q=fracoes'),/Frações/);assert.match(render('#/busca?q=Resumo%20de%20teste'),/Frações/);assert.match(render('#/6-ano/numeros/fracoes'),/Teste exemplo/);assert.match(render('#/6-ano/numeros/fracoes'),/Avaliação exemplo/);assert.match(render('#/busca?q=avaliação%20exemplo'),/Frações/);assert.match(render('#/busca?q=teste%20exemplo'),/Frações/);assert.match(render('#/inexistente'),/Página não encontrada/);
+assert.match(render('#/busca?q=fracoes'),/Frações/);assert.match(render('#/busca?q=Resumo%20de%20teste'),/Frações/);assert.match(render('#/6-ano/numeros/fracoes'),/Teste exemplo/);assert.match(render('#/6-ano/numeros/fracoes'),/Avaliação exemplo/);assert.match(render('#/busca?q=avaliação%20exemplo'),/Frações/);assert.match(render('#/busca?q=teste%20exemplo'),/Frações/);assert.match(render('#/6-ano/numeros/fracoes'),/Plano de aula exemplo/);assert.match(render('#/busca?q=plano%20de%20aula%20exemplo'),/Frações/);assert.match(render('#/inexistente'),/Página não encontrada/);
 console.log('OK: '+catalog.length+' anos/séries; '+total+' conteúdos; rotas, pesquisa, PDFs e pastas testados.');
