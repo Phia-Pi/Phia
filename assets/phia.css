@@ -159,3 +159,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline-color:#ffd78b}
 @media(max-width:1000px){.phia-hero .hero-logo{width:3.9em;}}
 @media(max-width:850px){.phia-hero .hero-copy{max-width:61%;}.phia-brand .header-logo{width:112px;}}
 @media(max-width:560px){.phia-hero .hero-copy{max-width:100%;}.phia-hero .hero-logo{width:4.25em;}.phia-brand .header-logo{width:106px;}.phia-brand .brand-name small{font-size:.55rem;}}
+
+/* Deixa a assinatura se mesclar diretamente com o fundo da apresentação. */
+.phia-hero .hero-copy{z-index:auto;}
+.phia-hero .hero-logo{width:3.55em;}
+@media(max-width:850px){.phia-hero .hero-logo{width:3.8em;}}
+@media(max-width:560px){.phia-hero .hero-logo{width:4.25em;}}
