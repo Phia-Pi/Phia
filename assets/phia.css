@@ -1,88 +1,91 @@
-/* Phia-Pi — identidade editorial, leve e atemporal. */
+/* Phia-Pi — paleta oficial: bordô, ouro rosé, blush e marfim. */
 @font-face{font-family:Inter;src:url(fonts/inter-regular.woff) format('woff');font-weight:400;font-display:swap}
 @font-face{font-family:Inter;src:url(fonts/inter-bold.woff) format('woff');font-weight:600 800;font-display:swap}
 @font-face{font-family:"Phia Serif";src:url(fonts/lora-regular.woff) format('woff');font-weight:400 600;font-display:swap}
 :root{
   color-scheme:light;
   font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --bg:#fcfbf8;--white:#fff;--ink:#26241f;--muted:#68645e;--line:#e7e1d5;
-  --navy:#28251e;--accent:#806126;--blue:#806126;--green:#806126;--purple:#806126;
+  --burgundy:#650F25;--rose-gold:#C99483;--blush:#F2D5D0;--ivory:#FFF9F2;
+  --bg:var(--ivory);--white:var(--ivory);--ink:var(--burgundy);
+  --muted:#76515A;--line:color-mix(in srgb,var(--rose-gold) 40%,var(--ivory));
+  --surface:color-mix(in srgb,var(--blush) 26%,var(--ivory));
+  --navy:var(--burgundy);--accent:var(--burgundy);--blue:var(--burgundy);--green:var(--burgundy);--purple:var(--burgundy);
   --radius:12px;--shadow:none;--serif:"Phia Serif",Georgia,'Times New Roman',serif;
 }
 body{background:var(--bg)}
 .shell{width:min(1180px,calc(100% - 80px))}
-.topbar{background:#fff;border-bottom:1px solid var(--line)}
+.topbar{background:var(--ivory);border-bottom:1px solid var(--line)}
 .topbar-inner{min-height:84px;height:auto;gap:24px;padding:10px 0}
 .phia-brand{flex:none;gap:0}
 .phia-brand .brand-name{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
-.phia-brand .brand-name small{margin:0;font-size:.58rem;letter-spacing:.21em;font-weight:600;color:#6e6659}
+.phia-brand .brand-name small{margin:0;font-size:.58rem;letter-spacing:.21em;font-weight:600;color:var(--burgundy)}
 .logo-mark{display:inline-block;position:relative;overflow:hidden;vertical-align:middle}
-.logo-mark img{position:absolute;left:-10%;top:-8%;width:110%;height:auto;max-width:none;transform:none;object-fit:contain;border:0;background:transparent;filter:none}
+.logo-mark img{display:block;width:100%;height:100%;object-fit:contain;border:0;background:transparent;filter:none}
 .header-logo{width:143px;aspect-ratio:3}
 .top-nav{gap:5px}
-.top-nav a{font-size:.83rem;font-weight:600;padding:16px 11px 14px;border-radius:0;position:relative;color:#68645e}
+.top-nav a{font-size:.83rem;font-weight:600;padding:16px 11px 14px;border-radius:0;position:relative;color:var(--burgundy)}
 .top-nav a:after{content:"";position:absolute;left:11px;right:11px;bottom:5px;height:2px;background:transparent}
 .top-nav a:hover,.top-nav a[aria-current=page]{color:var(--ink);background:transparent}
-.top-nav a:hover:after,.top-nav a[aria-current=page]:after{background:#aa8949}
+.top-nav a:hover:after,.top-nav a[aria-current=page]:after{background:var(--rose-gold)}
 .top-nav a[data-nav="1-serie"]{border-left:1px solid var(--line);padding-left:19px;margin-left:4px}
 .top-nav a[data-nav="1-serie"]:after{left:19px}
-.search-toggle{width:42px;height:42px;border-radius:50%;border-color:var(--line);background:#fff;color:var(--ink);flex:none}
-.search-toggle:hover{background:#f2eee6;border-color:#c9b58e}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #a88949;outline-offset:4px}
-.skip{background:white;color:var(--ink)}
+.search-toggle{width:42px;height:42px;border-radius:50%;border-color:var(--line);background:var(--ivory);color:var(--ink);flex:none}
+.search-toggle:hover{background:var(--blush);border-color:var(--rose-gold)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--burgundy);outline-offset:4px}
+.skip{background:var(--ivory);color:var(--ink)}
 .main{padding-top:24px;padding-bottom:70px}
 /* A transparent mascot and wordmark, without decorative frames or hard shadows. */
-.phia-hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center;gap:24px;min-height:460px;padding:32px 42px 36px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:radial-gradient(ellipse at 80% 48%,#f3eadd 0%,#fcfbf8 58%);color:var(--ink);overflow:visible;box-shadow:none}
+.phia-hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center;gap:24px;min-height:460px;padding:32px 42px 36px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:radial-gradient(ellipse at 80% 48%,var(--surface) 0%,var(--ivory) 64%);color:var(--ink);overflow:visible;box-shadow:none}
 .phia-hero .hero-copy{max-width:620px}
-.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.45rem,4.05vw,3.55rem);line-height:1.12;letter-spacing:-.046em;color:#26231e}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.45rem,4.05vw,3.55rem);line-height:1.12;letter-spacing:-.046em;color:var(--burgundy)}
 .phia-hero .hero-logo{display:block;width:min(4.5em,100%);aspect-ratio:3;margin:.1em 0 .06em -.035em}
 .hero p{max-width:520px;color:var(--muted);font-size:1rem;line-height:1.75;margin-top:12px}
 .phia-hero .mascot-wrap{display:flex;align-items:center;justify-content:center;height:428px;width:100%;pointer-events:none}
 .phia-hero .mascot{height:100%;width:auto;max-width:100%;object-fit:contain;border:0;border-radius:0;background:transparent;box-shadow:none;filter:none}
-.search-form{background:#fff;color:#7c6741;border:1px solid #dcd4c5;border-radius:8px;box-shadow:none;margin-top:24px;padding:5px 6px 5px 16px;min-height:54px;max-width:510px;gap:6px}
+.search-form{background:var(--ivory);color:var(--burgundy);border:1px solid var(--line);border-radius:8px;box-shadow:none;margin-top:24px;padding:5px 6px 5px 16px;min-height:54px;max-width:510px;gap:6px}
 .search-form input{color:var(--ink);padding:10px 8px;font-size:.92rem}
-.search-form input::placeholder{color:#817b71}
-.search-form button{padding:11px 20px;background:var(--ink);border-radius:6px;color:#fff;font-size:.83rem;font-weight:600}
-.search-form button:hover{background:#594727}
-.search-form:focus-within{border-color:#a88949;box-shadow:0 0 0 3px #a8894922}
+.search-form input::placeholder{color:var(--muted)}
+.search-form button{padding:11px 20px;background:var(--ink);border-radius:6px;color:var(--ivory);font-size:.83rem;font-weight:600}
+.search-form button:hover{background:#4E0B1C}
+.search-form:focus-within{border-color:var(--burgundy);box-shadow:0 0 0 3px #C9948333}
 .search-standalone{margin:0 0 26px;max-width:100%}
 .section-heading{align-items:baseline;margin:43px 0 17px}
 .section-heading h2{font-family:var(--serif);font-size:1.8rem;line-height:1.25;font-weight:400;letter-spacing:-.035em;color:var(--ink)}
 .section-heading p{color:var(--muted);font-size:.88rem;margin-top:4px}
 .year-grid,.subject-grid{gap:14px}
 .fundamental-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-.year-card,.subject-card,.download-panel,.page-head,.not-found{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:none}
+.year-card,.subject-card,.download-panel,.page-head,.not-found{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:none}
 .year-card{min-height:184px;padding:23px 21px 19px}
 .year-card:before{display:none}
 .year-card h3{font-family:var(--serif);font-size:1.62rem;letter-spacing:-.037em;color:var(--ink);font-weight:400}
 .year-card p{color:var(--muted);font-size:.89rem;line-height:1.55;margin-top:9px}
-.year-card:hover,.subject-card:hover{transform:translateY(-2px);border-color:#b39865;box-shadow:0 8px 22px #463a1c0a}
-.year-6,.year-7,.year-8,.year-9,.year-1,.year-2,.year-3{--year:#806126;--soft:#f6f1e6}
-.year-number{color:#725421;background:#f7f2e7;border:1px solid #e4d6b8;border-radius:9px;font-family:var(--serif);font-weight:400}
-.card-foot{border-top:1px solid #efebe3;color:#806126;font-size:.81rem;margin-top:17px;padding-top:11px;font-weight:600}
-.circle-arrow{width:29px;height:29px;border:0;background:none;flex:none;color:#806126;font-size:1.3rem}
+.year-card:hover,.subject-card:hover{background:var(--blush);transform:translateY(-2px);border-color:var(--rose-gold);box-shadow:0 8px 22px #650F250A}
+.year-6,.year-7,.year-8,.year-9,.year-1,.year-2,.year-3{--year:var(--burgundy);--soft:var(--blush)}
+.year-number{color:var(--burgundy);background:var(--surface);border:1px solid var(--line);border-radius:9px;font-family:var(--serif);font-weight:400}
+.card-foot{border-top:1px solid var(--line);color:var(--burgundy);font-size:.81rem;margin-top:17px;padding-top:11px;font-weight:600}
+.circle-arrow{width:29px;height:29px;border:0;background:none;flex:none;color:var(--burgundy);font-size:1.3rem}
 .breadcrumbs{color:var(--muted);margin-bottom:21px}
-.crumb-sep{color:#ada495}
+.crumb-sep{color:var(--rose-gold)}
 .breadcrumbs [aria-current]{color:var(--ink)}
-.page-head{padding:29px 30px;border-left:3px solid #b89b5f}
+.page-head{padding:29px 30px;border-left:3px solid var(--rose-gold)}
 .page-head h1{font-family:var(--serif);font-weight:400;letter-spacing:-.035em;color:var(--ink)}
 .page-head p,.subject-card p,.panel-desc{color:var(--muted)}
 .subject-card{min-height:160px}
 .subject-card h3,.download-panel h2{font-family:var(--serif);font-weight:400;color:var(--ink);letter-spacing:-.025em}
-.topic{background:#fff;border-color:var(--line);border-radius:9px}
-.topic:hover{background:#fdfaf4;border-color:#b39865}
-.topic-icon{border:1px solid #c3ac7c;border-radius:5px;background:#faf7f0;color:#806126}
+.topic{background:var(--surface);border-color:var(--line);border-radius:9px}
+.topic:hover{background:var(--blush);border-color:var(--rose-gold)}
+.topic-icon{border:1px solid var(--rose-gold);border-radius:5px;background:var(--surface);color:var(--burgundy)}
 .topic-icon:before,.topic-icon:after{height:1px}
-.topic-arrow{color:#806126;font-weight:400}
+.topic-arrow{color:var(--burgundy);font-weight:400}
 .download-panel{padding:23px}
-.empty{background:#f9f7f2;border:1px solid #eee9df;color:var(--muted);border-radius:7px;padding:16px}
-.pdf-badge{color:#806126;background:#f6f1e6;border:1px solid #e8dcc2}
-.pdf-actions,.back-link{color:#806126}
-.footer{background:#fff;border-color:var(--line);padding:22px 0}
+.empty{background:var(--surface);border:1px solid var(--line);color:var(--muted);border-radius:7px;padding:16px}
+.pdf-badge{color:var(--burgundy);background:var(--blush);border:1px solid var(--line)}
+.pdf-actions,.back-link{color:var(--burgundy)}
+.footer{background:var(--ivory);border-color:var(--line);padding:22px 0}
 .footer .footer-logo{display:block;width:112px;aspect-ratio:3;margin:0 0 3px}
 .footer .footer-logo img{display:block;margin:0}
 .footer span{color:var(--muted);font-size:.8rem}
-.footer a{color:#806126;font-size:.82rem}
+.footer a{color:var(--burgundy);font-size:.82rem}
 @media(max-width:1050px){
   .shell{width:calc(100% - 64px)}
   .topbar-inner{gap:14px}
@@ -114,7 +117,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #a889
   .phia-brand .brand-name small{font-size:.52rem}
   .top-nav a{font-size:.75rem;padding:11px 8px 12px}
   .main{padding-top:15px;padding-bottom:46px}
-  .phia-hero{display:flex;flex-direction:column;align-items:stretch;min-height:0;gap:17px;padding:19px 0 21px;background:radial-gradient(ellipse at 50% 82%,#f3eadd 0%,#fcfbf8 57%)}
+  .phia-hero{display:flex;flex-direction:column;align-items:stretch;min-height:0;gap:17px;padding:19px 0 21px;background:radial-gradient(ellipse at 50% 82%,var(--surface) 0%,var(--ivory) 57%)}
   .hero h1{font-size:clamp(2.25rem,9.5vw,3rem);line-height:1.13}
   .phia-hero .hero-logo{width:min(4.5em,100%)}
   .hero p{font-size:.92rem;line-height:1.7;margin-top:8px}
