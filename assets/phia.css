@@ -1,76 +1,139 @@
-/* Phia-Pi — identidade visual editorial: marfim, preto, vinho e dourado. */
+/* Phia-Pi — identidade editorial, leve e atemporal. */
+@font-face{font-family:Inter;src:url(fonts/inter-regular.woff) format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-bold.woff) format('woff');font-weight:600 800;font-display:swap}
+@font-face{font-family:"Phia Serif";src:url(fonts/lora-regular.woff) format('woff');font-weight:400 600;font-display:swap}
 :root{
   color-scheme:light;
-  --bg:#f9f6f0;--white:#fffdfa;--ink:#241d1b;--muted:#6b625b;--line:#e6dbcf;
-  --navy:#881f2a;--accent:#942b32;--blue:#944332;--green:#6e6747;--purple:#7d293c;
-  --radius:17px;--shadow:0 8px 26px #522b1510;
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --bg:#fcfbf8;--white:#fff;--ink:#26241f;--muted:#68645e;--line:#e7e1d5;
+  --navy:#28251e;--accent:#806126;--blue:#806126;--green:#806126;--purple:#806126;
+  --radius:12px;--shadow:none;--serif:"Phia Serif",Georgia,'Times New Roman',serif;
 }
 body{background:var(--bg)}
-.topbar{background:#fffefa;border-bottom:1px solid #e8e0d6;}
-.topbar-inner{min-height:88px;height:auto;gap:16px;padding:12px 0;}
+.shell{width:min(1180px,calc(100% - 80px))}
+.topbar{background:#fff;border-bottom:1px solid var(--line)}
+.topbar-inner{min-height:84px;height:auto;gap:24px;padding:10px 0}
 .phia-brand{flex:none;gap:0}
-.phia-brand .brand-name{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
-.phia-brand .brand-name small{margin:0;font-size:.62rem;letter-spacing:.23em;color:#6e5946;font-weight:650}
-.logo-mark{display:inline-block;position:relative;overflow:hidden;vertical-align:middle;}
-.logo-mark img{position:absolute;left:50%;top:50%;width:140%;height:auto;max-width:none;transform:translate(-50%,-55%);object-fit:contain;border:0;background:transparent;filter:none;}
-.header-logo{width:149px;aspect-ratio:3.25;}
-.top-nav{gap:2px}
-.top-nav a{font-size:.84rem;color:#615953;padding:11px 10px;border-radius:8px}
-.top-nav a:hover,.top-nav a[aria-current=page]{color:#811e2b;background:#f9e9e7}
-.search-toggle{flex:none;background:#fffefa;border-color:#d9cabc;color:#6f2328}
-.search-toggle:hover{background:#f9e9e7;border-color:#b97e6e}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #a76d27;outline-offset:4px}
-.skip{background:#fffefa;color:#881f2a}
-.main{padding-top:28px;padding-bottom:68px}
-.phia-hero{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);gap:22px;align-items:center;min-height:466px;padding:38px 40px 38px 47px;color:var(--ink);border:1px solid #e2ceaf;border-radius:23px;background:radial-gradient(ellipse at 85% 45%,#f7dfbd 0%,#fcf3e6 37%,#fffdf8 72%);box-shadow:0 8px 30px #4d2b2110}
-.phia-hero .hero-copy{max-width:100%;position:relative;z-index:auto}
-.hero-kicker{color:#96652c;font-size:.72rem;letter-spacing:.135em;margin-bottom:14px;font-weight:750}
-.hero h1{font-family:Georgia,'Times New Roman',serif;font-weight:500;font-size:clamp(2.45rem,4.65vw,3.9rem);line-height:1.05;letter-spacing:-.054em;color:#2d1e1e;max-width:650px;}
-.phia-hero .hero-logo{width:4.15em;max-width:100%;aspect-ratio:3.25;vertical-align:-.27em;margin:0 .01em 0 0;}
-.hero p{color:#67554b;font-size:1.02rem;max-width:570px;line-height:1.66;margin-top:17px}
-.phia-hero .mascot-wrap{position:relative;display:flex;justify-content:center;align-items:center;width:100%;height:420px;overflow:visible;pointer-events:none}
-.phia-hero .mascot{width:auto;height:100%;max-width:100%;object-fit:contain;object-position:center;border:0;background:transparent;border-radius:0;box-shadow:none;filter:drop-shadow(0 10px 9px #4b2d1620);}
-.search-form{background:#fffefa;border:1px solid #d9c8b5;border-radius:11px;color:#9a7350;box-shadow:0 4px 12px #6c4d3010;max-width:550px;margin-top:24px;}
-.search-form input{color:#392c27}
-.search-form input::placeholder{color:#8c8178}
-.search-form button{background:#8c2430;color:#fffdf8;font-weight:700;border-radius:8px}
-.search-form button:hover{background:#671923}
-.search-form:focus-within{border-color:#a67543;box-shadow:0 0 0 3px #a6754329}
+.phia-brand .brand-name{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.phia-brand .brand-name small{margin:0;font-size:.58rem;letter-spacing:.21em;font-weight:600;color:#6e6659}
+.logo-mark{display:inline-block;position:relative;overflow:hidden;vertical-align:middle}
+.logo-mark img{position:absolute;left:-10%;top:-8%;width:110%;height:auto;max-width:none;transform:none;object-fit:contain;border:0;background:transparent;filter:none}
+.header-logo{width:143px;aspect-ratio:3}
+.top-nav{gap:5px}
+.top-nav a{font-size:.83rem;font-weight:600;padding:16px 11px 14px;border-radius:0;position:relative;color:#68645e}
+.top-nav a:after{content:"";position:absolute;left:11px;right:11px;bottom:5px;height:2px;background:transparent}
+.top-nav a:hover,.top-nav a[aria-current=page]{color:var(--ink);background:transparent}
+.top-nav a:hover:after,.top-nav a[aria-current=page]:after{background:#aa8949}
+.top-nav a[data-nav="1-serie"]{border-left:1px solid var(--line);padding-left:19px;margin-left:4px}
+.top-nav a[data-nav="1-serie"]:after{left:19px}
+.search-toggle{width:42px;height:42px;border-radius:50%;border-color:var(--line);background:#fff;color:var(--ink);flex:none}
+.search-toggle:hover{background:#f2eee6;border-color:#c9b58e}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #a88949;outline-offset:4px}
+.skip{background:white;color:var(--ink)}
+.main{padding-top:24px;padding-bottom:70px}
+/* A transparent mascot and wordmark, without decorative frames or hard shadows. */
+.phia-hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center;gap:24px;min-height:460px;padding:32px 42px 36px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:radial-gradient(ellipse at 80% 48%,#f3eadd 0%,#fcfbf8 58%);color:var(--ink);overflow:visible;box-shadow:none}
+.phia-hero .hero-copy{max-width:620px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.45rem,4.05vw,3.55rem);line-height:1.12;letter-spacing:-.046em;color:#26231e}
+.phia-hero .hero-logo{display:block;width:min(4.5em,100%);aspect-ratio:3;margin:.1em 0 .06em -.035em}
+.hero p{max-width:520px;color:var(--muted);font-size:1rem;line-height:1.75;margin-top:12px}
+.phia-hero .mascot-wrap{display:flex;align-items:center;justify-content:center;height:428px;width:100%;pointer-events:none}
+.phia-hero .mascot{height:100%;width:auto;max-width:100%;object-fit:contain;border:0;border-radius:0;background:transparent;box-shadow:none;filter:none}
+.search-form{background:#fff;color:#7c6741;border:1px solid #dcd4c5;border-radius:8px;box-shadow:none;margin-top:24px;padding:5px 6px 5px 16px;min-height:54px;max-width:510px;gap:6px}
+.search-form input{color:var(--ink);padding:10px 8px;font-size:.92rem}
+.search-form input::placeholder{color:#817b71}
+.search-form button{padding:11px 20px;background:var(--ink);border-radius:6px;color:#fff;font-size:.83rem;font-weight:600}
+.search-form button:hover{background:#594727}
+.search-form:focus-within{border-color:#a88949;box-shadow:0 0 0 3px #a8894922}
 .search-standalone{margin:0 0 26px;max-width:100%}
-.section-heading{margin:38px 0 17px}
-.section-heading h2{font-family:Georgia,'Times New Roman',serif;font-size:1.95rem;font-weight:500;letter-spacing:-.035em;color:#352221}
-.section-heading p{color:#776a61;font-size:.95rem}
+.section-heading{align-items:baseline;margin:43px 0 17px}
+.section-heading h2{font-family:var(--serif);font-size:1.8rem;line-height:1.25;font-weight:400;letter-spacing:-.035em;color:var(--ink)}
+.section-heading p{color:var(--muted);font-size:.88rem;margin-top:4px}
+.year-grid,.subject-grid{gap:14px}
 .fundamental-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-.year-card,.subject-card,.download-panel,.page-head,.not-found{background:#fffefa;border:1px solid #e5dacc;border-radius:var(--radius);box-shadow:0 5px 20px #4f2c1810}
-.year-card{min-height:192px;padding:22px 20px}
-.year-card:before{height:3px;background:var(--year)}
-.year-card h3{font-family:Georgia,'Times New Roman',serif;font-size:1.64rem;font-weight:600;line-height:1.2;color:#342523;letter-spacing:-.045em}
-.year-card p{color:var(--muted)}
-.year-card:hover,.subject-card:hover{background:#fffefb;border-color:var(--year);box-shadow:0 10px 28px #4f2c1819}
-.year-6{--year:#956027;--soft:#f8eddb}.year-7{--year:#a24330;--soft:#faeee7}.year-8{--year:#892c3e;--soft:#f6e8eb}.year-9{--year:#725e38;--soft:#f7f0e4}
-.year-1{--year:#8b2732;--soft:#f7e9ea}.year-2{--year:#96652b;--soft:#f8edd8}.year-3{--year:#754031;--soft:#f7ebe4}
-.year-number{border:1px solid color-mix(in srgb,var(--year) 25%,transparent);font-family:Georgia,serif;font-weight:500;border-radius:13px}
-.card-foot{border-top:1px solid #ede4da;color:var(--year);font-size:.81rem;margin-top:18px;padding-top:14px;}
-.circle-arrow{border-color:color-mix(in srgb,var(--year) 35%,white);flex:none;color:var(--year);background:var(--soft)}
-.breadcrumbs{color:#74665b;}
-.crumb-sep{color:#b4a59a}
-.breadcrumbs [aria-current]{color:#352621}
-.page-head{border-left:4px solid var(--year,var(--accent));}
-.page-head h1{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.035em;font-weight:500;color:#352221}
-.subject-card h3,.download-panel h2{color:#362827}
-.subject-card p,.panel-desc{color:var(--muted)}
-.topic{background:#fffefa;border-color:#e5d9cc}
-.topic:hover{background:#fff9f1;border-color:var(--year,var(--accent))}
-.topic-icon{border-color:var(--year,var(--accent));background:var(--soft,#faece9)}
-.empty{background:#f9f5ee;border-color:#e0d2bf;color:#766a60}
-.pdf-badge{color:#8b2732;background:#faecec;border:1px solid #ead3d1}
-.pdf-actions,.back-link{color:#912a34}
-.footer{background:#fffefa;border-color:#e5dacf;padding:23px 0}
-.footer .footer-logo{display:block;width:145px;aspect-ratio:3.25;margin:0 0 5px}
+.year-card,.subject-card,.download-panel,.page-head,.not-found{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:none}
+.year-card{min-height:184px;padding:23px 21px 19px}
+.year-card:before{display:none}
+.year-card h3{font-family:var(--serif);font-size:1.62rem;letter-spacing:-.037em;color:var(--ink);font-weight:400}
+.year-card p{color:var(--muted);font-size:.89rem;line-height:1.55;margin-top:9px}
+.year-card:hover,.subject-card:hover{transform:translateY(-2px);border-color:#b39865;box-shadow:0 8px 22px #463a1c0a}
+.year-6,.year-7,.year-8,.year-9,.year-1,.year-2,.year-3{--year:#806126;--soft:#f6f1e6}
+.year-number{color:#725421;background:#f7f2e7;border:1px solid #e4d6b8;border-radius:9px;font-family:var(--serif);font-weight:400}
+.card-foot{border-top:1px solid #efebe3;color:#806126;font-size:.81rem;margin-top:17px;padding-top:11px;font-weight:600}
+.circle-arrow{width:29px;height:29px;border:0;background:none;flex:none;color:#806126;font-size:1.3rem}
+.breadcrumbs{color:var(--muted);margin-bottom:21px}
+.crumb-sep{color:#ada495}
+.breadcrumbs [aria-current]{color:var(--ink)}
+.page-head{padding:29px 30px;border-left:3px solid #b89b5f}
+.page-head h1{font-family:var(--serif);font-weight:400;letter-spacing:-.035em;color:var(--ink)}
+.page-head p,.subject-card p,.panel-desc{color:var(--muted)}
+.subject-card{min-height:160px}
+.subject-card h3,.download-panel h2{font-family:var(--serif);font-weight:400;color:var(--ink);letter-spacing:-.025em}
+.topic{background:#fff;border-color:var(--line);border-radius:9px}
+.topic:hover{background:#fdfaf4;border-color:#b39865}
+.topic-icon{border:1px solid #c3ac7c;border-radius:5px;background:#faf7f0;color:#806126}
+.topic-icon:before,.topic-icon:after{height:1px}
+.topic-arrow{color:#806126;font-weight:400}
+.download-panel{padding:23px}
+.empty{background:#f9f7f2;border:1px solid #eee9df;color:var(--muted);border-radius:7px;padding:16px}
+.pdf-badge{color:#806126;background:#f6f1e6;border:1px solid #e8dcc2}
+.pdf-actions,.back-link{color:#806126}
+.footer{background:#fff;border-color:var(--line);padding:22px 0}
+.footer .footer-logo{display:block;width:112px;aspect-ratio:3;margin:0 0 3px}
 .footer .footer-logo img{display:block;margin:0}
-.footer span{color:#74675f}
-.footer a{color:#8c2430}
-@media(max-width:1000px){.topbar-inner{flex-wrap:wrap}.top-nav{order:3;width:100%;overflow-x:auto}.top-nav a{flex:1;min-width:max-content;text-align:center}.fundamental-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.phia-hero{padding:31px 28px;gap:20px}.phia-hero .mascot-wrap{height:380px}.hero h1{font-size:clamp(2.3rem,5.2vw,3.5rem)}}
-@media(max-width:850px){.phia-hero{min-height:390px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}.phia-hero .mascot-wrap{height:345px}.hero p{font-size:.95rem}.header-logo{width:132px}.topbar-inner{min-height:76px}}
-@media(max-width:560px){.topbar-inner{padding:10px 0 9px;gap:8px 12px}.header-logo{width:123px}.phia-brand .brand-name small{font-size:.54rem}.top-nav a{font-size:.78rem;padding:9px 8px}.main{padding-top:17px;padding-bottom:45px}.phia-hero{display:flex;flex-direction:column;min-height:0;padding:27px 20px 12px;gap:13px;align-items:stretch;border-radius:18px}.phia-hero .hero-copy{max-width:100%}.hero-kicker{font-size:.65rem;letter-spacing:.09em}.hero h1{font-size:clamp(2.18rem,9.3vw,3rem)}.phia-hero .hero-logo{width:4.3em}.hero p{font-size:.94rem;line-height:1.62;margin-top:12px}.search-form{margin-top:19px;min-height:52px}.search-standalone{margin:0 0 22px}.phia-hero .mascot-wrap{height:345px;width:100%;padding:6px 0 0}.phia-hero .mascot{height:100%;max-width:100%}.fundamental-grid{grid-template-columns:1fr}.year-card{min-height:0;padding:20px}.section-heading{margin-top:29px}.section-heading h2{font-size:1.6rem}.footer .footer-logo{width:118px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.footer span{color:var(--muted);font-size:.8rem}
+.footer a{color:#806126;font-size:.82rem}
+@media(max-width:1050px){
+  .shell{width:calc(100% - 64px)}
+  .topbar-inner{gap:14px}
+  .top-nav{gap:0}
+  .top-nav a{padding-left:8px;padding-right:8px;font-size:.8rem}
+  .top-nav a:after{left:8px;right:8px}
+  .top-nav a[data-nav="1-serie"]{padding-left:12px;margin-left:2px}
+  .top-nav a[data-nav="1-serie"]:after{left:12px}
+  .phia-hero{padding:28px 26px;min-height:420px}
+  .phia-hero .mascot-wrap{height:385px}
+  .fundamental-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:940px){
+  .shell{width:calc(100% - 40px)}
+  .topbar-inner{min-height:76px;flex-wrap:wrap;padding:10px 0;gap:7px 14px}
+  .header-logo{width:128px}
+  .top-nav{order:3;overflow-x:auto;width:100%;gap:2px}
+  .top-nav a{min-width:max-content;flex:1;padding-top:12px;padding-bottom:13px;text-align:center}
+  .top-nav a:after{bottom:3px}
+  .phia-hero{padding:24px 16px;gap:10px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);min-height:380px}
+  .hero h1{font-size:clamp(2rem,5.3vw,3rem)}
+  .hero p{font-size:.94rem}
+  .phia-hero .mascot-wrap{height:340px}
+}
+@media(max-width:560px){
+  .shell{width:calc(100% - 36px)}
+  .topbar-inner{min-height:0;padding:10px 0 7px}
+  .header-logo{width:116px}
+  .phia-brand .brand-name small{font-size:.52rem}
+  .top-nav a{font-size:.75rem;padding:11px 8px 12px}
+  .main{padding-top:15px;padding-bottom:46px}
+  .phia-hero{display:flex;flex-direction:column;align-items:stretch;min-height:0;gap:17px;padding:19px 0 21px;background:radial-gradient(ellipse at 50% 82%,#f3eadd 0%,#fcfbf8 57%)}
+  .hero h1{font-size:clamp(2.25rem,9.5vw,3rem);line-height:1.13}
+  .phia-hero .hero-logo{width:min(4.5em,100%)}
+  .hero p{font-size:.92rem;line-height:1.7;margin-top:8px}
+  .search-form{margin-top:19px;padding:5px 5px 5px 13px;min-height:52px}
+  .search-form input{font-size:.83rem}
+  .search-form button{padding:11px 13px;font-size:.82rem}
+  .search-standalone{margin:0 0 22px}
+  .phia-hero .mascot-wrap{height:296px}
+  .section-heading{margin:30px 0 13px}
+  .section-heading h2{font-size:1.55rem}
+  .fundamental-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .year-card{min-height:0;padding:16px 13px 12px}
+  .year-card h3{font-size:1.28rem}
+  .year-card p{font-size:.8rem;line-height:1.55}
+  .card-foot{font-size:.74rem;margin-top:12px;padding-top:8px}
+  .page-head{padding:21px 16px}
+  .page-head h1{font-size:1.7rem}
+  .download-panel{padding:20px}
+  .footer .footer-logo{width:100px}
+}
+@media(max-width:340px){.fundamental-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
