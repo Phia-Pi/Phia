@@ -5,7 +5,7 @@ const pdf='const ARQUIVOS={"6-ano/numeros/fracoes/conteudo":[{"titulo":"Resumo d
 function render(hash){const page={innerHTML:'',querySelectorAll:()=>[]};const document={title:'',getElementById:id=>id==='page'?page:{addEventListener(){}},querySelectorAll:()=>[]};vm.runInNewContext(cat+'\n'+pdf+'\n'+app,{document,location:{hash},window:{scrollTo(){},addEventListener(){}},URLSearchParams,encodeURIComponent,decodeURIComponent});return page.innerHTML}
 assert.equal(catalog.length,7);
 const home=render('#/');
-assert.match(home,/Aprenda e explore a Matemática com a/);assert.match(home,/Aprofunde seus conhecimentos, compreenda os conceitos e desenvolva seu raciocínio matemático/);assert.match(home,/Ensino Fundamental/);assert.match(home,/Ensino Médio/);
+assert.match(home,/Aprenda e explore a Matemática com a/);assert.match(home,/Aprofunde seus conhecimentos e desenvolva o raciocínio matemático/);assert.match(home,/Ensino Fundamental/);assert.match(home,/Ensino Médio/);
 let total=0;
 for(const a of catalog){
  assert.ok(home.includes(a.titulo));
