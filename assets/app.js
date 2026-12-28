@@ -3,6 +3,10 @@
   const page = document.getElementById('page');
   const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/([1-9])[ºª⁰°]/g,'$1');
   const esc = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const fileFormat = file => {
+    const format = String(file.formato || String(file.url).split('.').pop()).toUpperCase();
+    return ['PDF','DOCX','DOC'].includes(format) ? format : 'ARQUIVO';
+  };
   const formatCount = (n,one,many) => `${n} ${n === 1 ? one : many}`;
   const url = (...ids) => '#/' + ids.map(encodeURIComponent).join('/');
   const typeFiles = (ano,mat,top,tipo) => ARQUIVOS[`${ano}/${mat}/${top}/${tipo}`] || [];
@@ -16,28 +20,33 @@
   const crumb = items => `<nav class="breadcrumbs" aria-label="Caminho"><a href="#/">Início</a>${items.map((i,idx)=>`<span class="crumb-sep" aria-hidden="true">/</span>${idx===items.length-1?`<span aria-current="page">${esc(i[0])}</span>`:`<a href="${i[1]}">${esc(i[0])}</a>`}`).join('')}</nav>`;
   const section = (title,desc='') => `<div class="section-heading"><div><h2>${esc(title)}</h2>${desc?`<p>${esc(desc)}</p>`:''}</div></div>`;
   const head = (ano,title,desc,kind='grade',id=ano.id) => `<div class="page-head ${yearClass(ano)}">${draw(kind,id)}<div><h1>${esc(title)}</h1><p>${esc(desc)}</p></div></div>`;
-  const gradeCard = ano => `<a class="year-card ${yearClass(ano)}" href="${url(ano.id)}"><div class="card-heading"><h3>${esc(ano.titulo)}</h3>${draw('grade',ano.id)}</div><p>${esc(ano.descricao)}</p><div class="card-foot"><span>${formatCount(ano.materias.length,'área','áreas')}${yearCount(ano)?' · '+formatCount(yearCount(ano),'PDF','PDFs'):''}</span><span class="circle-arrow" aria-hidden="true">→</span></div></a>`;
+  const gradeCard = ano => `<a class="year-card ${yearClass(ano)}" href="${url(ano.id)}"><div class="card-heading"><h3>${esc(ano.titulo)}</h3>${draw('grade',ano.id)}</div><p>${esc(ano.descricao)}</p><div class="card-foot"><span>${formatCount(ano.materias.length,'área','áreas')}${yearCount(ano)?' · '+formatCount(yearCount(ano),'arquivo','arquivos'):''}</span><span class="circle-arrow" aria-hidden="true">→</span></div></a>`;
   const home = () => `<section class="hero phia-hero"><div class="hero-copy"><h1>Aprenda e explore a Matemática com a <span class="logo-mark hero-logo"><img src="assets/phia-logo-rose.webp" alt="Phia-Pi" width="2048" height="682"></span></h1><p>Desenvolva o raciocínio matemático e aprofunde seus conhecimentos. Acesse conteúdos teóricos, planos de aula, listas de exercícios, testes e avaliações.</p>${searchForm()}</div><div class="mascot-wrap"><img class="mascot" src="assets/phia-mascote-rose.webp" alt="Phia-Pi, corujinha ruiva com símbolos matemáticos e um livro de Matemática" width="1086" height="1448" fetchpriority="high"></div></section>
     ${section('Ensino Fundamental','Anos finais')}
 <div class="year-grid fundamental-grid">${CATALOGO.filter(ano=>ano.etapa==='Ensino Fundamental').map(gradeCard).join('')}</div>
     ${section('Ensino Médio')}
 <div class="year-grid">${CATALOGO.filter(ano=>ano.etapa==='Ensino Médio').map(gradeCard).join('')}</div>`;
-  const year = ano => `${crumb([[ano.titulo,url(ano.id)]])}${head(ano,`${ano.titulo} do ${ano.etapa}`,ano.descricao)}${section('Áreas da Matemática','Selecione uma área para acessar os conteúdos.')}<div class="subject-grid">${ano.materias.map(mat=>`<a href="${url(ano.id,mat.id)}" class="subject-card ${yearClass(ano)}"><div class="card-heading"><h3>${esc(mat.titulo)}</h3>${draw('area',mat.id)}</div><p>${esc(mat.descricao)}</p><div class="card-foot"><span>${formatCount(mat.conteudos.length,'conteúdo','conteúdos')}${matterCount(ano,mat)?' · '+formatCount(matterCount(ano,mat),'PDF','PDFs'):''}</span><span class="circle-arrow" aria-hidden="true">→</span></div></a>`).join('')}</div>`;
-  const topicLink = (ano,mat,top,desc) => `<a class="topic ${yearClass(ano)}" href="${url(ano.id,mat.id,top[0])}">${draw('topic',top[0])}<div class="topic-text"><h3>${esc(top[1])}</h3><p>${esc(desc || formatCount(topicCount(ano,mat,top),'PDF disponível','PDFs disponíveis'))}</p></div><span class="topic-arrow" aria-hidden="true">→</span></a>`;
+  const year = ano => `${crumb([[ano.titulo,url(ano.id)]])}${head(ano,`${ano.titulo} do ${ano.etapa}`,ano.descricao)}${section('Áreas da Matemática','Selecione uma área para acessar os conteúdos.')}<div class="subject-grid">${ano.materias.map(mat=>`<a href="${url(ano.id,mat.id)}" class="subject-card ${yearClass(ano)}"><div class="card-heading"><h3>${esc(mat.titulo)}</h3>${draw('area',mat.id)}</div><p>${esc(mat.descricao)}</p><div class="card-foot"><span>${formatCount(mat.conteudos.length,'conteúdo','conteúdos')}${matterCount(ano,mat)?' · '+formatCount(matterCount(ano,mat),'arquivo','arquivos'):''}</span><span class="circle-arrow" aria-hidden="true">→</span></div></a>`).join('')}</div>`;
+  const topicLink = (ano,mat,top,desc) => `<a class="topic ${yearClass(ano)}" href="${url(ano.id,mat.id,top[0])}">${draw('topic',top[0])}<div class="topic-text"><h3>${esc(top[1])}</h3><p>${esc(desc || formatCount(topicCount(ano,mat,top),'arquivo disponível','arquivos disponíveis'))}</p></div><span class="topic-arrow" aria-hidden="true">→</span></a>`;
   const matter = (ano,mat) => `${crumb([[ano.titulo,url(ano.id)],[mat.titulo,url(ano.id,mat.id)]])}${head(ano,mat.titulo,mat.descricao,'area',mat.id)}${section('Conteúdos','Escolha o assunto que deseja estudar.')}<div class="list">${mat.conteudos.map(t=>topicLink(ano,mat,t)).join('')}</div><a class="back-link" href="${url(ano.id)}">← Voltar para ${esc(ano.titulo)}</a>`;
+  function fileItem(file){
+    const format=fileFormat(file), isWord=format==='DOCX'||format==='DOC';
+    const label=isWord?'Word':format==='PDF'?'PDF':'arquivo';
+    return `<div class="pdf-item"><span class="pdf-badge">${esc(format)}</span><div class="pdf-details"><strong>${esc(file.titulo)}</strong><div class="pdf-actions">${format==='PDF'?`<a href="${esc(file.url)}" target="_blank" rel="noopener">Abrir PDF ↗</a>`:''}<a href="${esc(file.url)}" download>Baixar ${esc(label)} ↓</a></div></div></div>`;
+  }
   function panel(title,desc,files,kind){
-    return `<section class="download-panel"><div class="panel-heading">${draw('resource',kind)}<h2>${esc(title)}</h2></div><p class="panel-desc">${esc(desc)}</p>${files.length?files.map(file=>`<div class="pdf-item"><span class="pdf-badge">PDF</span><div class="pdf-details"><strong>${esc(file.titulo)}</strong><div class="pdf-actions"><a href="${esc(file.url)}" target="_blank" rel="noopener">Abrir PDF ↗</a><a href="${esc(file.url)}" download>Baixar ↓</a></div></div></div>`).join(''):'<p class="empty">Nenhum PDF disponível neste momento.</p>'}</section>`;
+    return `<section class="download-panel"><div class="panel-heading">${draw('resource',kind)}<h2>${esc(title)}</h2></div><p class="panel-desc">${esc(desc)}</p>${files.length?files.map(fileItem).join(''):'<p class="empty">Nenhum arquivo disponível neste momento.</p>'}</section>`;
   }
   const topic = (ano,mat,top) => `${crumb([[ano.titulo,url(ano.id)],[mat.titulo,url(ano.id,mat.id)],[top[1],url(ano.id,mat.id,top[0])]])}${head(ano,top[1],`${ano.titulo} · ${mat.titulo}`,'topic',top[0])}<div class="downloads">${panel('Conteúdos teóricos','Apostilas, resumos e materiais de estudo.',typeFiles(ano.id,mat.id,top[0],'conteudo'),'conteudo')}${panel('Planos de aula','Propostas e roteiros para o ensino da Matemática.',typeFiles(ano.id,mat.id,top[0],'planos-de-aula'),'planos-de-aula')}${panel('Listas de exercícios','Atividades para praticar e revisar.',typeFiles(ano.id,mat.id,top[0],'exercicios'),'exercicios')}${panel('Testes','Questões para verificar sua compreensão.',typeFiles(ano.id,mat.id,top[0],'testes'),'testes')}${panel('Avaliações','Instrumentos para avaliar a aprendizagem.',typeFiles(ano.id,mat.id,top[0],'avaliacoes'),'avaliacoes')}</div><a class="back-link" href="${url(ano.id,mat.id)}">← Voltar para ${esc(mat.titulo)}</a>`;
   function search(q){
     const words=normalize(q).trim().split(/\s+/).filter(Boolean);
     const matches=[];
     for(const ano of CATALOGO)for(const mat of ano.materias)for(const top of mat.conteudos){
-      const fileTitles=tipos.flatMap(type=>typeFiles(ano.id,mat.id,top[0],type).map(f=>f.titulo));
+      const fileTitles=tipos.flatMap(type=>typeFiles(ano.id,mat.id,top[0],type).map(f=>`${f.titulo} ${fileFormat(f)} ${["DOCX","DOC"].includes(fileFormat(f))?"Word":""}`));
       const haystack=normalize([ano.titulo,mat.titulo,top[1],...fileTitles].join(' '));
-      if(words.length&&words.every(w=>haystack.includes(w)))matches.push(topicLink(ano,mat,top,`${ano.titulo} · ${mat.titulo} · ${formatCount(topicCount(ano,mat,top),'PDF','PDFs')}`));
+      if(words.length&&words.every(w=>haystack.includes(w)))matches.push(topicLink(ano,mat,top,`${ano.titulo} · ${mat.titulo} · ${formatCount(topicCount(ano,mat,top),'arquivo','arquivos')}`));
     }
-    return `${crumb([['Pesquisa','#/busca']])}<div class="page-head"><div><h1>Pesquisar conteúdos</h1><p>Encontre materiais por ano, série, área, assunto ou nome do PDF.</p></div></div><div class="section-heading"><h2>Buscar</h2></div>${searchForm(q,true)}${q?`<p class="results-label">${formatCount(matches.length,'resultado encontrado','resultados encontrados')} para “${esc(q)}”</p><div class="list">${matches.join('')||'<p class="empty">Nenhum conteúdo corresponde à pesquisa. Tente outras palavras.</p>'}</div>`:''}`;
+    return `${crumb([['Pesquisa','#/busca']])}<div class="page-head"><div><h1>Pesquisar conteúdos</h1><p>Encontre materiais por ano, série, área, assunto ou nome do arquivo (PDF ou Word).</p></div></div><div class="section-heading"><h2>Buscar</h2></div>${searchForm(q,true)}${q?`<p class="results-label">${formatCount(matches.length,'resultado encontrado','resultados encontrados')} para “${esc(q)}”</p><div class="list">${matches.join('')||'<p class="empty">Nenhum conteúdo corresponde à pesquisa. Tente outras palavras.</p>'}</div>`:''}`;
   }
   const notFound = () => `<section class="not-found"><h1>Página não encontrada</h1><p>Confira o endereço ou escolha uma turma na página inicial.</p><a class="back-link" href="#/">← Voltar ao início</a></section>`;
   function render(){

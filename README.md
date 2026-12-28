@@ -1,18 +1,22 @@
 # Phia Pi Matemática
 
-Portal educacional para o 6º ao 9º ano do Ensino Fundamental e a 1ª à 3ª série do Ensino Médio, com conteúdos teóricos, planos de aula, listas de exercícios, testes e avaliações em PDF.
+Portal educacional para o 6º ao 9º ano do Ensino Fundamental e a 1ª à 3ª série do Ensino Médio, com conteúdos teóricos, planos de aula, listas de exercícios, testes e avaliações em PDF e Word (.docx e .doc).
 
 ## Organização
 
 As áreas e os conteúdos em `catalogo.js` constituem uma proposta inicial editável, não uma grade curricular oficial. O catálogo organiza anos e séries, áreas da Matemática e conteúdos.
 
-## Adicionar PDFs
+## Adicionar arquivos PDF e Word
 
 1. Acesse `materiais/<ano-ou-serie>/<area>/<conteudo>/`.
 2. Envie apostilas ou resumos à pasta `conteudo`, planos de aula à pasta `planos-de-aula`, listas à pasta `exercicios`, testes à pasta `testes` e avaliações à pasta `avaliacoes`.
-3. Faça commit na branch `main`. O índice dos PDFs será atualizado automaticamente na publicação por GitHub Actions.
+3. Faça commit na branch `main`. O índice dos arquivos PDF e Word será atualizado automaticamente na publicação por GitHub Actions.
 
-Exemplo: `materiais/6-ano/numeros/fracoes/conteudo/Resumo - Frações.pdf`.
+Exemplos:
+- `materiais/6-ano/numeros/fracoes/conteudo/Resumo - Frações.pdf`
+- `materiais/6-ano/numeros/fracoes/conteudo/Resumo - Frações.docx`
+
+Os arquivos podem ser enviados nos dois formatos, inclusive na mesma pasta. O site identifica o formato e oferece o download do Word ou do PDF. As extensões .docx e .doc são reconhecidas; arquivos temporários do Word são ignorados.
 
 Use somente arquivos autorizados para publicação pública.
 
