@@ -29,7 +29,7 @@ const PHIA_ICONS = (() => {
     circle:O(36,30,15,C.sky,C.blue)+O(36,30,2,C.ink,'none')+L(36,30,51,30,C.teal,1.8),
     polynomial:P('M11 45C21 10 28 11 34 34S47 52 53 13','none',C.purple,2.5)
   }[type]||'');
-  const triangle=(mode='plain')=>poly('12,49 52,49 12,13',C.sky,C.blue)+P('M12 41H20V49','none',C.ink,1.3)+(mode==='pythag'?T(29,54,'a²+b²=c²',9):mode==='trig'?P('M42 49A10 10 0 0 0 44 42','none',C.rose,2)+T(39,42,'θ',10):mode==='metric'?L(12,49,30,30,C.purple,1.7)+T(25,42,'h',9):'');
+  const triangle=(mode='plain')=>poly('12,49 52,49 12,13',C.sky,C.blue)+P('M12 41H20V49','none',C.ink,1.3)+(mode==='pythag'?T(32,55,'h²=c²+c²',9):mode==='trig'?P('M42 49A10 10 0 0 0 44 42','none',C.rose,2)+T(39,42,'θ',10):mode==='metric'?L(12,49,30,30,C.purple,1.7)+T(25,42,'h',9):'');
   const twoTriangles=(congruent=false)=>poly('8,46 27,46 8,25',C.mint,C.teal)+poly(congruent?'36,46 55,46 36,25':'32,46 57,46 32,15',C.lilac,C.purple)+L(12,49,23,49,C.rose)+L(38,49,52,49,C.rose);
   const polygons=(kind='regular')=>kind==='quad'?poly('10,20 31,16 29,47 9,43',C.sky,C.blue)+poly('39,17 55,17 55,43 39,43',C.blush,C.ink):poly('21,12 44,14 53,34 36,51 13,45 8,25',C.lilac,C.purple)+ (kind==='area'?P('M21 12L36 51M8 25L44 14M13 45L53 34','none',C.ink,1.1):L(21,12,36,51,C.rose,1.3));
   const cube=(block=false)=>poly(block?'9,23 22,13 55,13 43,23':'12,24 27,14 51,14 36,24',C.sky,C.blue)+poly(block?'9,23 43,23 43,49 9,49':'12,24 36,24 36,50 12,50',C.mint,C.teal)+poly(block?'43,23 55,13 55,39 43,49':'36,24 51,14 51,40 36,50',C.blush,C.ink);
