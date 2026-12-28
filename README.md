@@ -16,7 +16,7 @@ Exemplos:
 - `materiais/6-ano/numeros/fracoes/conteudo/Resumo - Frações.pdf`
 - `materiais/6-ano/numeros/fracoes/conteudo/Resumo - Frações.docx`
 
-Os arquivos podem ser enviados nos dois formatos, inclusive na mesma pasta. O site identifica o formato e oferece o download do Word ou do PDF. As extensões .docx e .doc são reconhecidas; arquivos temporários do Word são ignorados.
+Os arquivos podem ser enviados nos dois formatos, inclusive na mesma pasta. Cada categoria apresenta duas áreas separadas — PDF e Word — inclusive quando não há arquivos. O site identifica o formato e lista cada arquivo na área correspondente, oferecendo o download. As extensões .docx e .doc são reconhecidas; arquivos temporários do Word são ignorados.
 
 Use somente arquivos autorizados para publicação pública.
 

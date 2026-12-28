@@ -34,8 +34,13 @@
     const label=isWord?'Word':format==='PDF'?'PDF':'arquivo';
     return `<div class="pdf-item"><span class="pdf-badge">${esc(format)}</span><div class="pdf-details"><strong>${esc(file.titulo)}</strong><div class="pdf-actions">${format==='PDF'?`<a href="${esc(file.url)}" target="_blank" rel="noopener">Abrir PDF ↗</a>`:''}<a href="${esc(file.url)}" download>Baixar ${esc(label)} ↓</a></div></div></div>`;
   }
+  function formatSection(kind,title,extensions,files){
+    return `<section class="format-section format-${kind}" data-format="${kind}"><div class="format-heading"><h3>${esc(title)}</h3><span class="format-extension">${esc(extensions)}</span></div>${files.length?files.map(fileItem).join(''):'<p class="format-empty">Nenhum arquivo disponível.</p>'}</section>`;
+  }
   function panel(title,desc,files,kind){
-    return `<section class="download-panel"><div class="panel-heading">${draw('resource',kind)}<h2>${esc(title)}</h2></div><p class="panel-desc">${esc(desc)}</p>${files.length?files.map(fileItem).join(''):'<p class="empty">Nenhum arquivo disponível neste momento.</p>'}</section>`;
+    const pdf=files.filter(file=>fileFormat(file)==='PDF');
+    const word=files.filter(file=>['DOCX','DOC'].includes(fileFormat(file)));
+    return `<section class="download-panel"><div class="panel-heading">${draw('resource',kind)}<h2>${esc(title)}</h2></div><p class="panel-desc">${esc(desc)}</p><div class="format-grid">${formatSection('pdf','PDF','.pdf',pdf)}${formatSection('word','Word','.docx / .doc',word)}</div></section>`;
   }
   const topic = (ano,mat,top) => `${crumb([[ano.titulo,url(ano.id)],[mat.titulo,url(ano.id,mat.id)],[top[1],url(ano.id,mat.id,top[0])]])}${head(ano,top[1],`${ano.titulo} · ${mat.titulo}`,'topic',top[0])}<div class="downloads">${panel('Conteúdos teóricos','Apostilas, resumos e materiais de estudo.',typeFiles(ano.id,mat.id,top[0],'conteudo'),'conteudo')}${panel('Planos de aula','Propostas e roteiros para o ensino da Matemática.',typeFiles(ano.id,mat.id,top[0],'planos-de-aula'),'planos-de-aula')}${panel('Listas de exercícios','Atividades para praticar e revisar.',typeFiles(ano.id,mat.id,top[0],'exercicios'),'exercicios')}${panel('Testes','Questões para verificar sua compreensão.',typeFiles(ano.id,mat.id,top[0],'testes'),'testes')}${panel('Avaliações','Instrumentos para avaliar a aprendizagem.',typeFiles(ano.id,mat.id,top[0],'avaliacoes'),'avaliacoes')}</div><a class="back-link" href="${url(ano.id,mat.id)}">← Voltar para ${esc(mat.titulo)}</a>`;
   function search(q){

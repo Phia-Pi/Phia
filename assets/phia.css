@@ -233,3 +233,22 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   .nav-group-label{font-size:.75rem;color:#A36356;font-weight:700}
   .nav-medio{border-top-color:color-mix(in srgb,var(--rose-gold) 38%,var(--ivory))}
 }
+
+/* PDF e Word são opções independentes em cada categoria do conteúdo. */
+.format-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.format-section{min-width:0;padding:13px 12px 11px;border:1px solid var(--line);border-radius:10px;background:#FFFCF8}
+.format-heading{display:flex;align-items:baseline;justify-content:space-between;gap:7px;flex-wrap:wrap;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.format-heading h3{margin:0;color:var(--burgundy);font-size:.96rem;font-weight:700;line-height:1.3}
+.format-extension{font-size:.7rem;color:var(--muted);white-space:nowrap}
+.format-pdf .format-heading h3{color:var(--burgundy)}
+.format-word .format-heading h3{color:#526E93}
+.format-empty{margin:12px 0 2px;color:var(--muted);font-size:.83rem;line-height:1.5}
+.format-section .pdf-item{padding:12px 0;gap:7px;align-items:flex-start}
+.format-heading+.pdf-item{border-top:0}
+.format-section .pdf-item:last-child{padding-bottom:1px}
+.format-section .pdf-badge{padding:5px 5px;font-size:.65rem}
+.format-word .pdf-badge{color:#526E93;background:#E8EFF7;border-color:#D2E0EF}
+.format-section .pdf-details strong{font-size:.88rem}
+.format-section .pdf-actions{font-size:.75rem;gap:5px 8px}
+@media(max-width:940px){.format-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.format-section{padding:12px}.format-grid{gap:10px;margin-top:13px}}

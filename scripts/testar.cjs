@@ -20,7 +20,10 @@ for(const a of catalog){
   assert.equal(countIcons(render('#/'+a.id+'/'+m.id)),1+m.conteudos.length);
   for(const t of m.conteudos){
    assert.ok(I.has('topic',t[0]),t[0]);
-   assert.equal(countIcons(render('#/'+a.id+'/'+m.id+'/'+t[0])),6);
+   const content=render('#/'+a.id+'/'+m.id+'/'+t[0]);
+   assert.equal(countIcons(content),6);
+   assert.equal((content.match(/data-format="pdf"/g)||[]).length,5);
+   assert.equal((content.match(/data-format="word"/g)||[]).length,5);
   }
  }
 }
@@ -37,9 +40,17 @@ assert.match(formatos,/Abrir PDF/);
 assert.match(formatos,/<span class="pdf-badge">DOCX<\/span>/);
 assert.match(formatos,/<span class="pdf-badge">DOC<\/span>/);
 assert.match(formatos,/Baixar Word/);
+
+const pdfSection=formatos.match(/data-format="pdf">([\s\S]*?)<\/section>/)[1];
+const wordSection=formatos.match(/data-format="word">([\s\S]*?)<\/section>/)[1];
+assert.match(pdfSection,/materiais\/teste.pdf/);
+assert.doesNotMatch(pdfSection,/resumo.docx/);
+assert.match(wordSection,/materiais\/resumo.docx/);
+assert.doesNotMatch(wordSection,/Abrir PDF/);
+assert.match(formatos,/Nenhum arquivo disponível/);
 assert.match(formatos,/href="materiais\/resumo.docx" download/);
 assert.match(render('#/busca?q=Word'),/Frações/);
 assert.match(render('#/busca?q=Resumo%20edit%C3%A1vel'),/Frações/);
 assert.match(render('#/6-ano/numeros/fracoes'),/Resumo de teste/);assert.match(render('#/6-ano/numeros/fracoes'),/Baixar/);
 assert.match(render('#/busca?q=fracoes'),/Frações/);assert.match(render('#/busca?q=Resumo%20de%20teste'),/Frações/);assert.match(render('#/6-ano/numeros/fracoes'),/Teste exemplo/);assert.match(render('#/6-ano/numeros/fracoes'),/Avaliação exemplo/);assert.match(render('#/busca?q=avaliação%20exemplo'),/Frações/);assert.match(render('#/busca?q=teste%20exemplo'),/Frações/);assert.match(render('#/6-ano/numeros/fracoes'),/Plano de aula exemplo/);assert.match(render('#/busca?q=plano%20de%20aula%20exemplo'),/Frações/);assert.match(render('#/inexistente'),/Página não encontrada/);
-console.log('OK: '+catalog.length+' anos/séries; '+total+' conteúdos; rotas, pesquisa, PDFs, Word e pastas testados.');
+console.log('OK: '+catalog.length+' anos/séries; '+total+' conteúdos; rotas, pesquisa, PDFs, Word, 2 seções por categoria e pastas testados.');
