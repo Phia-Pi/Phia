@@ -204,3 +204,32 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   .top-nav .nav-links a:after{left:3px;right:3px}
 }
 @media(max-width:340px){.top-nav{gap:5px}.top-nav .nav-group{padding-left:5px}.top-nav .nav-links a,.top-nav .nav-links a[data-nav="1-serie"]{font-size:.67rem;padding-left:2px;padding-right:2px}}
+
+
+/* Barra superior luminosa; acentos inspirados no ouro rosé da marca. */
+.topbar{
+  background:#FFFCF8;
+  border-bottom:1px solid color-mix(in srgb,var(--rose-gold) 45%,var(--ivory));
+}
+.top-nav .nav-group{
+  gap:3px;
+  border-left-color:color-mix(in srgb,var(--rose-gold) 38%,var(--ivory));
+}
+.nav-group-label{
+  color:#A36356; /* Tom mais profundo do ouro rosé, para leitura sobre fundo claro. */
+  font-size:.83rem;
+  font-weight:700;
+  letter-spacing:.02em;
+}
+.top-nav a:hover,.top-nav a[aria-current=page]{
+  background:color-mix(in srgb,var(--blush) 34%,#FFFCF8);
+  border-radius:6px;
+}
+.search-toggle{
+  background:#FFF9F2;
+  border-color:color-mix(in srgb,var(--rose-gold) 55%,var(--ivory));
+}
+@media(max-width:640px){
+  .nav-group-label{font-size:.75rem;color:#A36356;font-weight:700}
+  .nav-medio{border-top-color:color-mix(in srgb,var(--rose-gold) 38%,var(--ivory))}
+}
