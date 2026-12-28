@@ -19,7 +19,7 @@ const PHIA_ICONS = (() => {
     parabola:P('M12 15Q32 70 52 15','none',C.purple,2.6),
     exponential:P('M23 42C35 41 45 37 52 12','none',C.teal,2.8),
     logarithm:P('M24 49C25 22 37 18 53 16','none',C.blue,2.8),
-    sine:P('M10 33Q19 10 28 33T46 33T58 33','none',C.purple,2.6),
+    sine:P('M10 55 C14 56 17 50 20 44 C25 34 31 34 36 44 S47 54 52 44','none',C.purple,2.6),
     system:P('M13 49L52 16','none',C.teal,2.4)+P('M13 17L51 47','none',C.purple,2.4)+O(33,32,3,C.rose,C.ink),
     inverse:P('M23 12C27 32 36 39 54 41','none',C.purple,2.5),
     points:O(24,36,2.7,C.teal)+O(34,28,2.7,C.rose)+O(45,18,2.7,C.purple),
@@ -38,7 +38,9 @@ const PHIA_ICONS = (() => {
   const cone=()=>P('M32 11L15 47A17 5 0 0 0 49 47Z',C.peach,C.amber)+`<ellipse cx="32" cy="47" rx="17" ry="5" fill="${C.blush}" stroke="${C.ink}" stroke-width="1.4"/>`;
   const sphere=()=>O(32,32,21,C.sky,C.blue)+`<ellipse cx="32" cy="32" rx="8" ry="21" fill="none" stroke="${C.teal}" stroke-width="1.5"/><ellipse cx="32" cy="32" rx="21" ry="7" fill="none" stroke="${C.purple}" stroke-width="1.5"/>`;
   const circle=(mode='plain')=>O(32,31,20,mode==='area'?C.mint:C.paper,C.teal,2)+O(32,31,2,C.ink,'none')+L(32,31,52,31,C.blue,1.8)+(mode==='arc'?P('M49 21A20 20 0 0 1 41 49','none',C.rose,4)+L(32,31,41,49,C.ink):mode==='length'?P('M14 20A20 20 0 0 1 52 31','none',C.rose,3.4)+T(32,55,'2πr',9):mode==='area'?T(32,54,'πr²',10):T(42,27,'r',9));
-  const angle=(mode='plain')=>L(11,47,54,47,C.blue,2.4)+L(11,47,44,12,C.teal,2.4)+P('M25 47A14 14 0 0 0 21 37','none',C.rose,2.6)+(mode==='parallel'?L(9,25,55,25,C.blue,2):mode==='bisector'?L(11,47,50,28,C.purple,1.6):T(35,39,'θ',10));
+  const angle=(mode='plain')=>L(11,47,54,47,C.blue,2.4)+L(11,47,44,12,C.teal,2.4)+P('M25 47A14 14 0 0 0 21 37','none',C.rose,2.6)+(mode==='parallel'?L(9,25,55,25,C.blue,2):mode==='bisector'?L(11,47,50,30.2,C.purple,1.6):T(35,39,'θ',10));
+  const bisectors=()=>P('M9 17H55','none',C.blue,2)+L(32,8,32,26,C.teal,2)+P('M32 21H36V17','none',C.ink,1.2)+L(19,14,19,20,C.ink,1.2)+L(45,14,45,20,C.ink,1.2)+O(32,17,1.7,C.rose,'none')+L(11,54,54,54,C.blue,2)+L(11,54,44,30,C.teal,2)+L(11,54,50,41.3,C.purple,1.7)+P('M21 54A10 10 0 0 0 19 48','none',C.rose,1.5);
+  const dispersion=()=>L(9,53,55,53,C.ink,1.5)+L(32,10,32,53,C.purple,1.6)+[13,21,27,32,37,43,51].map((x,i)=>O(x,[42,42,34,25,34,42,42][i],2.9,i===3?C.rose:C.teal,'none')).join('')+T(32,15,'x̄',9,C.purple);
   const mirror=()=>poly('8,17 25,27 14,47 8,39',C.sky,C.blue)+poly('56,17 39,27 50,47 56,39',C.lilac,C.purple)+P('M32 8V56','none',C.rose,1.7)+P('M25 32H39','none',C.teal,1.5);
   const ruler=()=>`<g transform="rotate(-30 32 32)">${R(7,22,50,20,C.peach,C.amber,3)}${[13,19,25,31,37,43,49].map((x,i)=>L(x,22,x,i%2?28:32,C.ink,1.3)).join('')}</g>`;
   const measure=()=>ruler()+O(45,17,8,C.sky,C.blue)+L(45,17,45,12,C.ink,1.2)+L(45,17,49,19,C.ink,1.2);
@@ -104,7 +106,7 @@ const PHIA_ICONS = (() => {
     'dizimas-periodicas':math('0,333…','1/3',C.blush),'principio-multiplicativo':tree(),
     'expressoes-algebricas':math('2x + 3','x² + y',C.lilac),'sistemas-de-equacoes-do-1-grau':graph('system'),
     'equacoes-do-tipo-ax-b':math('ax² = b','x² = b/a',C.sky),'sequencias-e-proporcionalidade':shapes(sequence(),graph('linear')),
-    'congruencia-de-triangulos':twoTriangles(true),'quadrilateros':polygons('quad'),'mediatriz-e-bissetriz':angle('bisector'),
+    'congruencia-de-triangulos':twoTriangles(true),'quadrilateros':polygons('quad'),'mediatriz-e-bissetriz':bisectors(),
     'area-de-poligonos':polygons('area'),'area-do-circulo':circle('area'),
     'espaco-amostral-e-probabilidade':shapes(dice(),venn()),'graficos-estatisticos':bars(1),
     'media-moda-e-mediana':math('x̄  Mo','Md',C.mint),'pesquisa-amostral':sample(),
@@ -123,7 +125,7 @@ const PHIA_ICONS = (() => {
     'funcao-afim':graph('linear'),'funcao-quadratica':graph('parabola'),'funcao-exponencial':graph('exponential'),'funcao-logaritmica':graph('logarithm'),
     'progressao-aritmetica':sequence(),'progressao-geometrica':sequence('geometric'),'juros-simples-e-compostos':coins(),
     'angulos-e-poligonos':shapes(angle(),polygons()),'semelhanca-e-congruencia':twoTriangles(),'relacoes-metricas':triangle('metric'),'perimetros-e-areas':area(),
-    'medidas-de-tendencia-central':bars(2),'medidas-de-dispersao':sample(),
+    'medidas-de-tendencia-central':bars(2),'medidas-de-dispersao':dispersion(),
     'razoes-trigonometricas':triangle('trig'),'ciclo-trigonometrico':cycle(),'funcoes-trigonometricas':graph('sine'),
     'lei-dos-senos-e-lei-dos-cossenos':poly('10,49 55,49 35,13',C.lilac,C.purple)+T(32,54,'a',9)+T(18,30,'c',9)+T(48,30,'b',9),
     'poliedros':shapes(cube(),pyramid()),'cilindros-e-cones':shapes(cylinder(),cone()),'esferas':sphere(),
@@ -133,7 +135,7 @@ const PHIA_ICONS = (() => {
     'equacoes-da-reta':graph('linear'),'posicoes-relativas-de-retas':graph('parallel'),'equacao-da-circunferencia':graph('circle'),
     'numeros-complexos':axis(false)+O(41,25,3,C.teal)+L(20,44,41,25,C.purple,2)+T(45,18,'z',11),
     'polinomios':math('x³+2x','− 1',C.lilac),'equacoes-polinomiais':graph('polynomial'),
-    'variancia-e-desvio-padrao':graph('scatter'),'probabilidade-e-estatistica':shapes(dice(),bars()),
+    'variancia-e-desvio-padrao':dispersion(),'probabilidade-e-estatistica':shapes(dice(),bars()),
     'interpretacao-de-graficos':bars(1),'porcentagem-e-juros':shapes(percent(),coins()),
     'geometria-e-medidas':shapes(compass(),ruler()),'resolucao-de-problemas':paper('pencil')
   };

@@ -20,7 +20,11 @@ Os arquivos podem ser enviados nos dois formatos, inclusive na mesma pasta. Cada
 
 Use somente arquivos autorizados para publicação pública.
 
-Novos conteúdos podem ser adicionados ao catálogo. Execute `node scripts/preparar_pastas.cjs` para preparar suas pastas. Para testar localmente, execute `python3 scripts/gerar_indice.py`, depois abra `index.html`.
+Novos conteúdos podem ser adicionados ao catálogo. Execute `node scripts/preparar_pastas.cjs` para preparar suas pastas. Para testar localmente, execute `node scripts/testar.cjs` e `python3 scripts/testar_indice.py`. Para atualizar o índice, execute `python3 scripts/gerar_indice.py` e abra `index.html`. Esses testes usam arquivos fictícios apenas em memória ou em uma pasta temporária; não publicam materiais de exemplo.
+
+## Pesquisa
+
+A pesquisa aceita nomes de etapas de ensino, anos e séries, áreas, assuntos e nomes de arquivos. Também reconhece PDF, Word e as categorias dos materiais quando houver arquivos cadastrados. Acentos e diferenças de maiúsculas/minúsculas não impedem a busca.
 
 ## Publicar
 

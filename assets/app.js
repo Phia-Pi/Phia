@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const page = document.getElementById('page');
-  const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/([1-9])[ºª⁰°]/g,'$1');
+  const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/([1-9])[ºª⁰°]/g,'$1').replace(/[-–—_/]+/g,' ').replace(/\b([1-9])\s*(ano|serie)\b/g,'$1 $2').replace(/\s+/g,' ').trim();
   const esc = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const fileFormat = file => {
     const format = String(file.formato || String(file.url).split('.').pop()).toUpperCase();
@@ -9,8 +9,16 @@
   };
   const formatCount = (n,one,many) => `${n} ${n === 1 ? one : many}`;
   const url = (...ids) => '#/' + ids.map(encodeURIComponent).join('/');
-  const typeFiles = (ano,mat,top,tipo) => ARQUIVOS[`${ano}/${mat}/${top}/${tipo}`] || [];
+  const typeFiles = (ano,mat,top,tipo) => (ARQUIVOS[`${ano}/${mat}/${top}/${tipo}`] || []).filter(f=>fileFormat(f)!=='ARQUIVO');
   const tipos = ['conteudo','planos-de-aula','exercicios','testes','avaliacoes'];
+  const typeLabels = {
+    'conteudo':'conteúdo teórico conteúdos teóricos apostila resumo material de estudo',
+    'planos-de-aula':'plano de aula planos de aula',
+    'exercicios':'lista de exercícios listas de exercícios exercício exercícios',
+    'testes':'teste testes',
+    'avaliacoes':'avaliação avaliações'
+  };
+  let pendingSearchFocus=false;
   const topicCount = (ano, mat, top) => tipos.reduce((n,tipo)=>n+typeFiles(ano.id,mat.id,top[0],tipo).length,0);
   const matterCount = (ano, mat) => mat.conteudos.reduce((n,t)=>n+topicCount(ano,mat,t),0);
   const yearCount = ano => ano.materias.reduce((n,m)=>n+matterCount(ano,m),0);
@@ -32,7 +40,7 @@
   function fileItem(file){
     const format=fileFormat(file), isWord=format==='DOCX'||format==='DOC';
     const label=isWord?'Word':format==='PDF'?'PDF':'arquivo';
-    return `<div class="pdf-item"><span class="pdf-badge">${esc(format)}</span><div class="pdf-details"><strong>${esc(file.titulo)}</strong><div class="pdf-actions">${format==='PDF'?`<a href="${esc(file.url)}" target="_blank" rel="noopener">Abrir PDF ↗</a>`:''}<a href="${esc(file.url)}" download>Baixar ${esc(label)} ↓</a></div></div></div>`;
+    return `<div class="pdf-item"><span class="pdf-badge">${esc(format)}</span><div class="pdf-details"><strong>${esc(file.titulo)}</strong><div class="pdf-actions">${format==='PDF'?`<a href="${esc(file.url)}" target="_blank" rel="noopener" aria-label="Abrir PDF: ${esc(file.titulo)} (nova aba)">Abrir PDF ↗</a>`:''}<a href="${esc(file.url)}" download aria-label="Baixar ${esc(label)}: ${esc(file.titulo)}">Baixar ${esc(label)} ↓</a></div></div></div>`;
   }
   function formatSection(kind,title,extensions,files){
     return `<section class="format-section format-${kind}" data-format="${kind}"><div class="format-heading"><h3>${esc(title)}</h3><span class="format-extension">${esc(extensions)}</span></div>${files.length?files.map(fileItem).join(''):'<p class="format-empty">Nenhum arquivo disponível.</p>'}</section>`;
@@ -44,17 +52,26 @@
   }
   const topic = (ano,mat,top) => `${crumb([[ano.titulo,url(ano.id)],[mat.titulo,url(ano.id,mat.id)],[top[1],url(ano.id,mat.id,top[0])]])}${head(ano,top[1],`${ano.titulo} · ${mat.titulo}`,'topic',top[0])}<div class="downloads">${panel('Conteúdos teóricos','Apostilas, resumos e materiais de estudo.',typeFiles(ano.id,mat.id,top[0],'conteudo'),'conteudo')}${panel('Planos de aula','Propostas e roteiros para o ensino da Matemática.',typeFiles(ano.id,mat.id,top[0],'planos-de-aula'),'planos-de-aula')}${panel('Listas de exercícios','Atividades para praticar e revisar.',typeFiles(ano.id,mat.id,top[0],'exercicios'),'exercicios')}${panel('Testes','Questões para verificar sua compreensão.',typeFiles(ano.id,mat.id,top[0],'testes'),'testes')}${panel('Avaliações','Instrumentos para avaliar a aprendizagem.',typeFiles(ano.id,mat.id,top[0],'avaliacoes'),'avaliacoes')}</div><a class="back-link" href="${url(ano.id,mat.id)}">← Voltar para ${esc(mat.titulo)}</a>`;
   function search(q){
-    const words=normalize(q).trim().split(/\s+/).filter(Boolean);
+    const query=normalize(q);
+    const words=query.split(' ').filter(Boolean);
+    // Um ano ou série explícito restringe os resultados à turma correspondente.
+    const grades=Array.from(query.matchAll(/\b([1-9])\s*(ano|serie)\b/g),m=>m[1]+' '+m[2]);
+    const stages=Array.from(query.matchAll(/\bensino (fundamental|medio)\b/g),m=>m[0]);
     const matches=[];
     for(const ano of CATALOGO)for(const mat of ano.materias)for(const top of mat.conteudos){
-      const fileTitles=tipos.flatMap(type=>typeFiles(ano.id,mat.id,top[0],type).map(f=>`${f.titulo} ${fileFormat(f)} ${["DOCX","DOC"].includes(fileFormat(f))?"Word":""}`));
-      const haystack=normalize([ano.titulo,mat.titulo,top[1],...fileTitles].join(' '));
+      if(grades.length&&!grades.includes(normalize(ano.titulo)))continue;
+      if(stages.length&&!stages.includes(normalize(ano.etapa)))continue;
+      const fileTitles=tipos.flatMap(type=>typeFiles(ano.id,mat.id,top[0],type).map(f=>{
+        const format=fileFormat(f);
+        return format==='ARQUIVO'?'':`${f.titulo} ${format} ${format==='DOCX'||format==='DOC'?'Word':''} ${typeLabels[type]}`;
+      }));
+      const haystack=normalize([ano.etapa,ano.titulo,mat.titulo,top[1],...fileTitles].join(' '));
       if(words.length&&words.every(w=>haystack.includes(w)))matches.push(topicLink(ano,mat,top,`${ano.titulo} · ${mat.titulo} · ${formatCount(topicCount(ano,mat,top),'arquivo','arquivos')}`));
     }
-    return `${crumb([['Pesquisa','#/busca']])}<div class="page-head"><div><h1>Pesquisar conteúdos</h1><p>Encontre materiais por ano, série, área, assunto ou nome do arquivo (PDF ou Word).</p></div></div><div class="section-heading"><h2>Buscar</h2></div>${searchForm(q,true)}${q?`<p class="results-label">${formatCount(matches.length,'resultado encontrado','resultados encontrados')} para “${esc(q)}”</p><div class="list">${matches.join('')||'<p class="empty">Nenhum conteúdo corresponde à pesquisa. Tente outras palavras.</p>'}</div>`:''}`;
+    return `${crumb([['Pesquisa','#/busca']])}<div class="page-head"><div><h1>Pesquisar conteúdos</h1><p>Pesquise por etapa de ensino, ano, série, área, assunto ou material (PDF ou Word).</p></div></div>${searchForm(q,true)}${query?`<p role="status" class="results-label">${formatCount(matches.length,'resultado encontrado','resultados encontrados')} para “${esc(q)}”</p><div class="list">${matches.join('')||'<p class="empty">Nenhum conteúdo corresponde à pesquisa. Tente um assunto mais amplo ou pesquise apenas pelo ano ou série.</p>'}</div>`:''}`;
   }
   const notFound = () => `<section class="not-found"><h1>Página não encontrada</h1><p>Confira o endereço ou escolha uma turma na página inicial.</p><a class="back-link" href="#/">← Voltar ao início</a></section>`;
-  function render(){
+  function render(focusDestination=false){
     const hash=location.hash.replace(/^#\/?/,'');
     let [rawPath, rawQuery='']=hash.split('?');
     let parts;
@@ -65,7 +82,7 @@
     const top=mat?.conteudos.find(t=>t[0]===topicId);
     let content,title,nav=ano?.id||'inicio';
     if(!anoId){ content=home();title='Matemática';}
-    else if(anoId==='busca'){content=search(new URLSearchParams(rawQuery).get('q')||'');title='Pesquisar';nav='';}
+    else if(anoId==='busca'&&parts.length===1){content=search(new URLSearchParams(rawQuery).get('q')||'');title='Pesquisar';nav='';}
     else if(ano&&!matId){content=year(ano);title=ano.titulo;}
     else if(mat&&!topicId){content=matter(ano,mat);title=mat.titulo;}
     else if(top&&parts.length===3){content=topic(ano,mat,top);title=top[1];}
@@ -75,8 +92,15 @@
     document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
     page.querySelectorAll('form[role="search"]').forEach(f=>f.addEventListener('submit',event=>{event.preventDefault();const value=new FormData(f).get('busca').trim();if(value)location.hash=`#/busca?q=${encodeURIComponent(value)}`;}));
     window.scrollTo(0,0);
+    if(pendingSearchFocus){
+      pendingSearchFocus=false;
+      page.querySelector('input[type="search"]')?.focus({preventScroll:true});
+    }else if(focusDestination)document.getElementById('principal').focus({preventScroll:true});
   }
-  document.getElementById('search-toggle').addEventListener('click',()=>{if(page.querySelector('input[type="search"]'))page.querySelector('input[type="search"]').focus();else{location.hash='#/busca';setTimeout(()=>page.querySelector('input[type="search"]')?.focus(),0);}});
+  document.getElementById('search-toggle').addEventListener('click',()=>{
+    const input=page.querySelector('input[type="search"]');
+    if(input)input.focus();else{pendingSearchFocus=true;location.hash='#/busca';}
+  });
   document.getElementById('skip-link')?.addEventListener('click',event=>{event.preventDefault();document.getElementById('principal').focus();});
-  window.addEventListener('hashchange',render);render();
+  window.addEventListener('hashchange',()=>render(true));render();
 })();
